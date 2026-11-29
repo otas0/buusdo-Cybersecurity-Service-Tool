@@ -10,7 +10,7 @@
       content="Round 2 community survey for people already using buusdo Cybersecurity Service Tool. Anonymous."
     />
     <title>Round 2 survey · buusdo Cybersecurity Service Tool</title>
-    <link rel="icon" href="./assets/favicon.svg?v=site" type="image/svg+xml" />
+    <link rel="icon" href="./assets/favicon.svg?v=r2-3" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
     <script>
       (function () {
@@ -62,6 +62,7 @@
         </div>
       </header>
 
+      <p class="kicker" data-i="kicker" data-testid="survey-kicker"></p>
       <h1 class="title" data-i="title" data-testid="survey-title"></h1>
       <p class="lede" data-i="lede" data-testid="survey-lede"></p>
       <p class="privacy" data-i="privacy" data-testid="survey-privacy"></p>
@@ -155,6 +156,15 @@
       <section id="thanks" data-testid="survey-thanks" hidden>
         <h2 data-i="thanksTitle"></h2>
         <p data-i="thanksBody"></p>
+        <p class="thanks-cta" data-testid="survey-thanks-cta">
+          <span data-i="productCta"></span>
+          <a
+            href="https://buusdocst.mtsu.workers.dev"
+            rel="noopener noreferrer"
+            data-testid="survey-thanks-product-url"
+            >https://buusdocst.mtsu.workers.dev</a
+          >
+        </p>
         <div class="actions">
           <button class="ghost-button" type="button" id="again" data-testid="survey-again"></button>
         </div>

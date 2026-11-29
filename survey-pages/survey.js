@@ -165,8 +165,48 @@ function showError(message) {
   errorEl.textContent = message;
 }
 
+function clearQuestionMiss() {
+  for (const el of form.querySelectorAll(".question-miss")) {
+    el.classList.remove("question-miss");
+  }
+}
+
+/** Scroll to the question block (fieldset / ach-row), not an option control. */
+function focusMissingQuestion(fieldName) {
+  clearQuestionMiss();
+  let host = null;
+  if (fieldName.startsWith("ach_")) {
+    const id = fieldName.slice(4);
+    host = form.querySelector(`[data-testid="survey-ach-${CSS.escape(id)}"]`);
+  } else {
+    const map = {
+      surface: "survey-surface",
+      sites_checked: "survey-sites",
+      warning_kind: "survey-warning",
+      after_warning: "survey-after",
+      find_check: "survey-find",
+      tool_useful: "survey-useful",
+      role: "survey-role"
+    };
+    const testId = map[fieldName];
+    if (testId) host = form.querySelector(`[data-testid="${testId}"]`);
+  }
+  if (!host) {
+    const input = form.querySelector(`[name="${CSS.escape(fieldName)}"]`);
+    host = input?.closest("fieldset, .ach-row") || input;
+  }
+  if (!host) return;
+  host.classList.add("question-miss");
+  const legend = host.querySelector("legend, p");
+  if (legend && typeof legend.focus === "function") {
+    if (!legend.hasAttribute("tabindex")) legend.setAttribute("tabindex", "-1");
+    legend.focus({ preventScroll: true });
+  }
+  host.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
 function setIntroHidden(hidden) {
-  for (const sel of [".lede", ".privacy", ".title"]) {
+  for (const sel of [".kicker", ".lede", ".privacy", ".title"]) {
     const el = document.querySelector(sel);
     if (el) el.hidden = hidden;
   }
@@ -174,6 +214,8 @@ function setIntroHidden(hidden) {
 
 form.addEventListener("change", (event) => {
   if (event.target?.name === "warning_kind") syncWarningBlocks();
+  const miss = event.target?.closest?.(".question-miss");
+  if (miss) miss.classList.remove("question-miss");
 });
 
 form.addEventListener("submit", async (event) => {
@@ -183,10 +225,10 @@ form.addEventListener("submit", async (event) => {
   const missing = missingFields(record);
   if (missing.length) {
     showError(COPY[lang].requiredHint);
-    const first = form.querySelector(`[name="${CSS.escape(missing[0])}"]`);
-    first?.focus();
+    focusMissingQuestion(missing[0]);
     return;
   }
+  clearQuestionMiss();
   errorEl.hidden = true;
   sending = true;
   submitBtn.disabled = true;
@@ -233,10 +275,15 @@ for (const button of document.querySelectorAll(".lang-switch button")) {
 
 // Keep product URL constant (not localized).
 for (const a of document.querySelectorAll(
-  '[data-testid="survey-product-link"], [data-testid="survey-product-url"]'
+  '[data-testid="survey-product-link"], [data-testid="survey-product-url"], [data-testid="survey-thanks-product-url"]'
 )) {
   a.setAttribute("href", PRODUCT_URL);
-  if (a.dataset.testid === "survey-product-url") a.textContent = PRODUCT_URL;
+  if (
+    a.dataset.testid === "survey-product-url" ||
+    a.dataset.testid === "survey-thanks-product-url"
+  ) {
+    a.textContent = PRODUCT_URL;
+  }
 }
 
 const stored = localStorage.getItem(LANG_KEY);

@@ -13,6 +13,14 @@ Source: `survey-pages/` (form) + `survey-ingest/` (KV store).
 - Parts: About You → What You Saw → Feedback.
 - Tick-one radios; anonymous opening; optional free-text at the end.
 - Favicon + wordmark match `public/` (same as the product Worker site).
+- Role stays **optional** (operations choice; not required to submit).
+- Default theme is **dark**, same as https://buusdocst.mtsu.workers.dev. Light is an opt-in toggle (`localStorage` key `buusdocst-survey-r2-theme`).
+
+## Favicon / brand sync
+
+- `npm run sync:brand-web` copies `public/favicon.svg` and wordmarks into `survey-pages/assets/`.
+- After a favicon change, bump the query on the icon link in `survey-pages/index.html` (e.g. `?v=r2-3` → `?v=r2-4`) so GitHub Pages clients drop the cached icon.
+- Do **not** invent a third mark — only the official Halt favicon + wordmark.
 
 ## What it asks
 
@@ -41,7 +49,7 @@ npm run survey:round2-export -- survey-round2.csv
 npm run survey:round2-tally -- survey-round2.csv
 ```
 
-Tally prints overall counts, then **by `warning_kind`** and **by `surface`**.
+Tally prints **Part 1 / 2 / 3** question groups (paper order), then **by `warning_kind`** and **by `surface`**.
 
 Ingest rate limit: 8 POSTs per client IP per hour (429 + `Retry-After`).
 
@@ -53,11 +61,13 @@ Ingest rate limit: 8 POSTs per client IP per hour (429 + `Retry-After`).
 | Desktop website-check Halt | Yes (`halt-timing-chip`) when `/api/check` returns `totalMs` |
 | Extension phishing toast | Only if `SHIELD_TOAST` includes `totalMs` (pattern blocks often omit it) |
 
-Do **not** shorten Halt next-steps or home CTAs until tally shows `ach_steps` / `find_check` mostly `partly` / `no`.
+## Product copy gate
+
+Do **not** change product Halt next-steps, home CTAs, or Halt strings until Round-2 tally shows a clear gap (e.g. `ach_steps` mostly `partly`, `find_check` mostly `no`, or a specific Halt line mostly `no`). Then change **only** the losing lines.
 
 ## Deploy
 
 - Form: push `survey-pages/**` to `main` (workflow `Pages Survey Round 2`) or publish `gh-pages` from `survey-pages/`.
 - Ingest: `npx wrangler deploy --config survey-ingest/wrangler.jsonc`
 
-Do **not** link this form from China notice (`otas0/buusdocst`) or product privacy.
+Do **not** link this form from China notice (`china-pages/` / `otas0/buusdocst`) or product `PrivacyPanel`.

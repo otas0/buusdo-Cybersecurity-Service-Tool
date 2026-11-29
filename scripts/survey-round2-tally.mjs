@@ -3,6 +3,8 @@
  * Tally a Round-2 CSV from the ingest Worker export.
  *
  *   npm run survey:round2-tally -- path/to/survey-round2.csv
+ *
+ * Prints Part 1 / 2 / 3 groups (paper-form order), then by warning_kind and surface.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -36,21 +38,35 @@ function printSegmentAchievements(label, segment) {
   printCounts("useful now", segment.tool_useful, "  ");
   if (segment.warning_kind) printCounts("warning kind", segment.warning_kind, "  ");
   for (const [id, counts] of Object.entries(segment.achievements || {})) {
-    printCounts(`round 1 item · ${id}`, counts, "  ");
+    printCounts(`Halt chrome · ${id}`, counts, "  ");
   }
 }
 
 console.log(`Round 2 responses: ${result.n}`);
+
+console.log("\n# Part 1: About You");
+printCounts("role (optional)", result.role);
 printCounts("surface", result.surface);
+printCounts("form language", result.form_lang);
+
+console.log("\n# Part 2: What You Saw");
 printCounts("sites checked", result.sites_checked);
 printCounts("warning kind", result.warning_kind);
 printCounts("after a warning", result.after_warning);
 printCounts("could find check", result.find_check);
-printCounts("useful now", result.tool_useful);
-printCounts("role", result.role);
-printCounts("form language", result.form_lang);
 for (const [id, counts] of Object.entries(result.achievements)) {
-  printCounts(`round 1 item · ${id}`, counts);
+  printCounts(`Halt chrome · ${id}`, counts);
+}
+
+console.log("\n# Part 3: Feedback");
+printCounts("useful now", result.tool_useful);
+console.log("\n## what else can we improve");
+if (!result.improvements.length) {
+  console.log("  (none)");
+} else {
+  for (const line of result.improvements) {
+    console.log(`- ${line.replace(/\n/g, " / ")}`);
+  }
 }
 
 console.log("\n# By warning_kind");
@@ -61,13 +77,4 @@ for (const [kind, segment] of Object.entries(result.warning_kind_segments || {})
 console.log("\n# By surface");
 for (const [surface, segment] of Object.entries(result.surface_segments || {})) {
   printSegmentAchievements(`surface=${surface}`, segment);
-}
-
-console.log("\n## what else can we improve");
-if (!result.improvements.length) {
-  console.log("  (none)");
-} else {
-  for (const line of result.improvements) {
-    console.log(`- ${line.replace(/\n/g, " / ")}`);
-  }
 }
