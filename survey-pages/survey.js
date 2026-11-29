@@ -113,6 +113,9 @@ function applyCopy() {
   fillChoices(document.querySelector("#warning-choices"), "warning_kind", Object.entries(copy.warning));
   fillChoices(document.querySelector("#after-choices"), "after_warning", Object.entries(copy.after));
   fillChoices(document.querySelector("#find-choices"), "find_check", Object.entries(copy.find));
+  fillChoices(document.querySelector("#trust-choices"), "trust_help", Object.entries(copy.trust));
+  fillChoices(document.querySelector("#pain-choices"), "top_pain", Object.entries(copy.pain));
+  fillChoices(document.querySelector("#next-choices"), "next_build", Object.entries(copy.next));
   fillChoices(document.querySelector("#useful-choices"), "tool_useful", Object.entries(copy.useful));
   paintAch(copy);
   applyTheme(readTheme());
@@ -127,6 +130,9 @@ function readForm() {
     "warning_kind",
     "after_warning",
     "find_check",
+    "trust_help",
+    "top_pain",
+    "next_build",
     "tool_useful",
     "role"
   ]) {
@@ -185,6 +191,9 @@ function focusMissingQuestion(fieldName) {
       warning_kind: "survey-warning",
       after_warning: "survey-after",
       find_check: "survey-find",
+      trust_help: "survey-trust",
+      top_pain: "survey-pain",
+      next_build: "survey-next",
       tool_useful: "survey-useful",
       role: "survey-role"
     };

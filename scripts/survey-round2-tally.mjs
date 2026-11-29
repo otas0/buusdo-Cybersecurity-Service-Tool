@@ -4,7 +4,7 @@
  *
  *   npm run survey:round2-tally -- path/to/survey-round2.csv
  *
- * Prints Part 1 / 2 / 3 groups (paper-form order), then by warning_kind and surface.
+ * Prints Part 1 / 2 / 3 groups, then by warning_kind and surface.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -31,34 +31,40 @@ function printCounts(title, counts, indent = "") {
   }
 }
 
-function printSegmentAchievements(label, segment) {
+function printSegment(label, segment) {
   console.log(`\n### ${label} (n=${segment.n})`);
   printCounts("after a warning", segment.after_warning, "  ");
   printCounts("could find check", segment.find_check, "  ");
+  printCounts("trust help", segment.trust_help, "  ");
+  printCounts("top pain", segment.top_pain, "  ");
+  printCounts("next build", segment.next_build, "  ");
   printCounts("useful now", segment.tool_useful, "  ");
   if (segment.warning_kind) printCounts("warning kind", segment.warning_kind, "  ");
   for (const [id, counts] of Object.entries(segment.achievements || {})) {
-    printCounts(`Halt chrome · ${id}`, counts, "  ");
+    printCounts(`Round-1 chrome · ${id}`, counts, "  ");
   }
 }
 
 console.log(`Round 2 responses: ${result.n}`);
 
-console.log("\n# Part 1: About You");
+console.log("\n# Part 1: How you use it");
 printCounts("role (optional)", result.role);
-printCounts("surface", result.surface);
+printCounts("surface (prioritise)", result.surface);
+printCounts("sites checked", result.sites_checked);
 printCounts("form language", result.form_lang);
 
-console.log("\n# Part 2: What You Saw");
-printCounts("sites checked", result.sites_checked);
+console.log("\n# Part 2: Round-1 Halt goals");
 printCounts("warning kind", result.warning_kind);
 printCounts("after a warning", result.after_warning);
 printCounts("could find check", result.find_check);
 for (const [id, counts] of Object.entries(result.achievements)) {
-  printCounts(`Halt chrome · ${id}`, counts);
+  printCounts(`Round-1 chrome · ${id}`, counts);
 }
 
-console.log("\n# Part 3: Feedback");
+console.log("\n# Part 3: What to build next");
+printCounts("trust help", result.trust_help);
+printCounts("top pain", result.top_pain);
+printCounts("next build", result.next_build);
 printCounts("useful now", result.tool_useful);
 console.log("\n## what else can we improve");
 if (!result.improvements.length) {
@@ -71,10 +77,10 @@ if (!result.improvements.length) {
 
 console.log("\n# By warning_kind");
 for (const [kind, segment] of Object.entries(result.warning_kind_segments || {})) {
-  printSegmentAchievements(`warning_kind=${kind}`, segment);
+  printSegment(`warning_kind=${kind}`, segment);
 }
 
 console.log("\n# By surface");
 for (const [surface, segment] of Object.entries(result.surface_segments || {})) {
-  printSegmentAchievements(`surface=${surface}`, segment);
+  printSegment(`surface=${surface}`, segment);
 }

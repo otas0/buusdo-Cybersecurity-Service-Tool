@@ -54,14 +54,11 @@ Bump the query on wordmark / favicon URLs in `survey-pages/index.html` after ass
 
 People already using the tool:
 
-1. Role (optional) and which surface they used most.
-2. About how many sites they checked.
-3. Whether they saw Halt, caution, both, or none.
-4. If they saw a warning: concrete yes / partly / no on Halt chrome (danger level, ignore risk, next steps, why flagged, report, timing, honest limits, official verify, looks-real).
-5. What they did after the last warning.
-6. Whether they could find where to start a check.
-7. How useful it is for deciding trust.
-8. Optional: “What else can we improve?”
+**Part 1 — usage:** role (optional), which surface to prioritise, how many hosts checked.
+
+**Part 2 — Round-1 Halt goals landed?** warning kind; if they saw a warning: yes/partly/no on danger, next steps, why, report, timing, honest limits; what they did after; whether they can find “start a check”.
+
+**Part 3 — what to build next:** did the result help leave/stay; biggest friction; single next fix (home CTA / Halt copy / shorten steps / timing / report / desktop / other); overall usefulness; optional free text.
 
 No name, no email. Dark / light theme on the form.
 

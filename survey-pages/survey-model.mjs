@@ -1,23 +1,12 @@
 /**
  * Round-2 survey record, CSV, and tally.
- * The Pages form POSTs here-shaped JSON to the ingest Worker.
+ * Mix: Round-1 Halt chrome landed? + questions that steer what to build next.
  */
 
 export const ROUND = "2";
 
-export const ACH_IDS = [
-  "danger",
-  "ignore",
-  "steps",
-  "why",
-  "report",
-  "timing",
-  "no_wipe",
-  "no_crowd",
-  "no_av",
-  "official",
-  "looks_real"
-];
+/** Round-1 product requirements — visibility of shipped Halt chrome. */
+export const ACH_IDS = ["danger", "steps", "why", "report", "timing", "honest"];
 
 export const CSV_COLUMNS = [
   "id",
@@ -30,6 +19,9 @@ export const CSV_COLUMNS = [
   "role",
   "after_warning",
   "find_check",
+  "trust_help",
+  "top_pain",
+  "next_build",
   "tool_useful",
   ...ACH_IDS.map((id) => `ach_${id}`),
   "improve",
@@ -43,6 +35,25 @@ const WARNING = new Set(["halt", "caution", "both", "none"]);
 const FIND = new Set(["yes", "mostly", "no"]);
 const USEFUL = new Set(["extremely", "somewhat", "not_really"]);
 const ACH = new Set(["yes", "partly", "no", "not_seen"]);
+const TRUST = new Set(["yes_left", "yes_stayed_safe", "no_unclear", "no_warning"]);
+const PAIN = new Set([
+  "hard_start",
+  "halt_unclear",
+  "steps_long",
+  "no_timing",
+  "dont_trust",
+  "multi_surface",
+  "none"
+]);
+const NEXT = new Set([
+  "home_check",
+  "halt_copy",
+  "shorten_steps",
+  "show_timing",
+  "report",
+  "desktop_parity",
+  "other"
+]);
 const ROLES = new Set(["", "student", "teacher", "parent", "other"]);
 const LANGS = new Set(["en", "pt-PT", "zh"]);
 
@@ -95,6 +106,9 @@ export function buildRecord(input, opts = {}) {
     role: ROLES.has(input.role || "") ? String(input.role || "") : "",
     after_warning: seen ? String(input.after_warning || "") : "not_seen",
     find_check: String(input.find_check || ""),
+    trust_help: String(input.trust_help || ""),
+    top_pain: String(input.top_pain || ""),
+    next_build: String(input.next_build || ""),
     tool_useful: String(input.tool_useful || ""),
     ...Object.fromEntries(ACH_IDS.map((id) => [`ach_${id}`, ach[id]])),
     improve,
@@ -111,6 +125,9 @@ export function missingFields(record) {
     req(record.sites_checked, SITES, "sites_checked"),
     req(record.warning_kind, WARNING, "warning_kind"),
     req(record.find_check, FIND, "find_check"),
+    req(record.trust_help, TRUST, "trust_help"),
+    req(record.top_pain, PAIN, "top_pain"),
+    req(record.next_build, NEXT, "next_build"),
     req(record.tool_useful, USEFUL, "tool_useful")
   ]) {
     if (item) missing.push(item);
@@ -227,9 +244,7 @@ export function segmentBy(rows, key) {
 
 /** @param {Array<Record<string, string>>} rows */
 export function tally(rows) {
-  const improvements = rows
-    .map((row) => (row.improve || "").trim())
-    .filter(Boolean);
+  const improvements = rows.map((row) => (row.improve || "").trim()).filter(Boolean);
   const achievements = {};
   for (const id of ACH_IDS) {
     achievements[id] = countBy(rows, `ach_${id}`);
@@ -242,6 +257,9 @@ export function tally(rows) {
       n: subset.length,
       after_warning: countBy(subset, "after_warning"),
       find_check: countBy(subset, "find_check"),
+      trust_help: countBy(subset, "trust_help"),
+      top_pain: countBy(subset, "top_pain"),
+      next_build: countBy(subset, "next_build"),
       tool_useful: countBy(subset, "tool_useful"),
       achievements: ach
     };
@@ -254,6 +272,9 @@ export function tally(rows) {
       n: subset.length,
       warning_kind: countBy(subset, "warning_kind"),
       find_check: countBy(subset, "find_check"),
+      trust_help: countBy(subset, "trust_help"),
+      top_pain: countBy(subset, "top_pain"),
+      next_build: countBy(subset, "next_build"),
       tool_useful: countBy(subset, "tool_useful"),
       achievements: ach
     };
@@ -265,6 +286,9 @@ export function tally(rows) {
     warning_kind: countBy(rows, "warning_kind"),
     after_warning: countBy(rows, "after_warning"),
     find_check: countBy(rows, "find_check"),
+    trust_help: countBy(rows, "trust_help"),
+    top_pain: countBy(rows, "top_pain"),
+    next_build: countBy(rows, "next_build"),
     tool_useful: countBy(rows, "tool_useful"),
     role: countBy(rows, "role"),
     form_lang: countBy(rows, "form_lang"),
