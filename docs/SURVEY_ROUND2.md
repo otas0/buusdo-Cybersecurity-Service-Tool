@@ -11,17 +11,44 @@ Source: `survey-pages/` (form) + `survey-ingest/` (KV store).
 
 - One language on screen (中文 / EN / pt) — not trilingual lines.
 - Parts: About You → What You Saw → Feedback.
-- Tick-one radios; anonymous opening; optional free-text at the end.
+- Tick-one radios; **question text is bold**; options stay regular weight.
+- Anonymous opening; optional free-text at the end.
 - Favicon + wordmark match `public/` (same as the product Worker site).
 - Role stays **optional** (operations choice; not required to submit).
 - Default theme is **dark**, same as https://buusdocst.mtsu.workers.dev. Light is an opt-in toggle (`localStorage` key `buusdocst-survey-r2-theme`).
 
-## Favicon / brand sync
+## Brand / favicon / wordmark sync
 
-- `npm run sync:brand-web` copies `public/favicon.svg` and wordmarks into `survey-pages/assets/`.
-- Designer lockup plate: soft white-matte extract (keeps AA fringe) via `npm run sync:brand-web:plate` from `shared/brand/source/buusdo-wordmark-light-plate.png`.
-- After a favicon or wordmark change, bump the query on the asset URL in `survey-pages/index.html` (`?v=…`) so GitHub Pages clients drop the cache.
-- Do **not** invent a third mark — only the official Halt favicon + wordmark.
+### Priority (wordmark only)
+
+| Order | How | Source |
+|------:|-----|--------|
+| 1 | `npm run extract:wordmark-plate` then `npm run sync:brand-web:plate` | Soft-matte from designer plate |
+| 2 | `npm run sync:brand-web -- --force-paths` | `shared/brand/source/buusdo-wordmark-paths.svg` |
+| 3 | `npm run sync:brand-web` (default) | `shared/brand/source/live/*` goldens if present + canonical |
+| 4 | fallback | paths.svg, then light plate |
+
+**`--from-plate` is opt-in only** — never the silent default. That stops the next plain `sync:brand-web` from wiping a deliberate live/ or paths ship.
+
+### Favicon / mark / tray (never the plate)
+
+- Favicon and mark stay **rear `#000000` + front `#ff4d00`** from the mark path in `sync-brand-web-assets.mjs`.
+- `scripts/extract-wordmark-plate.mjs` **does not write** favicon, mark, or tray PNGs.
+- Desktop tray icons: `desktop-app/assets/tray-icon.png` (+ template) rebuilt from the **mark SVG**, not the wordmark plate. After a mark change run full `sync:brand-web`; plate extract alone leaves tray as-is.
+
+### Exhibit / OG (deferred)
+
+- `public/exhibit/**` and whether `public/og.png` must track the new plate: **not decided yet** — leave booth/OG alone until product ops picks a lockup. `sync:brand-web` still rebuilds OG from the current wordmark+mark; exhibit files are never overwritten by sync.
+
+### Survey Pages cache bump table
+
+Bump the query on wordmark / favicon URLs in `survey-pages/index.html` after asset changes:
+
+| `?v=` | When |
+|-------|------|
+| `plate1` | Soft-matte designer wordmark first ship (light/dark) |
+| `r2-4` | Favicon aligned to `public/favicon.svg` |
+| *(next)* | Bump on each favicon or wordmark change before gh-pages publish |
 
 ## What it asks
 
@@ -62,9 +89,9 @@ Ingest rate limit: 8 POSTs per client IP per hour (429 + `Retry-After`).
 | Desktop website-check Halt | Yes (`halt-timing-chip`) when `/api/check` returns `totalMs` |
 | Extension phishing toast | Only if `SHIELD_TOAST` includes `totalMs` (pattern blocks often omit it) |
 
-## Product copy gate
+## Product copy gate (Round-2 scores)
 
-Do **not** change product Halt next-steps, home CTAs, or Halt strings until Round-2 tally shows a clear gap (e.g. `ach_steps` mostly `partly`, `find_check` mostly `no`, or a specific Halt line mostly `no`). Then change **only** the losing lines.
+Do **not** change product Halt next-steps, home CTAs, or Halt strings until Round-2 tally shows a clear gap (recommended floor: **n ≥ 20** and e.g. `ach_steps` mostly `partly`, `find_check` mostly `no`, or a specific Halt line mostly `no`). Then change **only** the losing lines.
 
 ## Deploy
 

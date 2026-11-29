@@ -29,7 +29,15 @@ const MUTED = "#8d897f";
 const label = "buusdo Cybersecurity Service Tool";
 /** Regenerate wordmark/mark from path SVGs instead of live website goldens. */
 const forcePaths = process.argv.includes("--force-paths");
-/** Soft-matte extract from designer CST lockup / light plates (default when lockup exists). */
+/**
+ * Wordmark source priority:
+ *   1. designer/buusdo-cst-full-lockup.png present (or --from-plate)
+ *        → soft-matte from buusdo-wordmark-light-plate.png
+ *   2. --force-paths    → buusdo-wordmark-paths.svg vectors
+ *   3. live/ goldens    → only with --keep-live (CST lockup wins by default)
+ *   4. paths.svg / light plate fallbacks
+ * Favicon/mark/tray always come from the mark path (black+#ff4d00), never the plate.
+ */
 const designerLockupPath = path.join(
   sourceDir,
   "designer/buusdo-cst-full-lockup.png",
@@ -431,7 +439,7 @@ if (keepLive) {
 } else if (fromPlate || !fs.existsSync(designerPath)) {
   if (fs.existsSync(designerLockupPath)) {
     console.info(
-      "[sync:brand-web] Designer CST lockup → light plates:",
+      "[sync:brand-web] Designer CST lockup → soft-matte plates:",
       path.relative(root, designerLockupPath),
     );
   }
@@ -723,6 +731,16 @@ if (fs.existsSync(surveyAssets)) {
     "[sync:brand-web] Also synced favicon + wordmarks → survey-pages/assets (bump ?v= in survey-pages/index.html after favicon change)",
   );
 }
+
+// Stamp for operators: bump ?v= on layout / AppShell / exhibit imgs after sync.
+const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, "") + "g";
+fs.writeFileSync(
+  path.join(root, "shared/brand/favicon-cachebust.txt"),
+  `${stamp}\n# After sync:brand-web, set layout + AppShell + exhibit logo ?v= to this stamp (or newer).\n`,
+);
+console.info(
+  `[sync:brand-web] Fav/logo cache-bust hint → shared/brand/favicon-cachebust.txt (${stamp})`,
+);
 
 console.log(
   `Synced brand + favicon/tray/OG/Safari/extension icons → ${targets.join(", ")}`,

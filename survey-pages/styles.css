@@ -48,6 +48,9 @@ textarea {
   display: block;
   width: min(168px, 46vw);
   height: auto;
+  max-height: 48px;
+  object-fit: contain;
+  object-position: left center;
 }
 
 .top-end {
@@ -153,9 +156,14 @@ legend,
   display: block;
   margin: 0 0 10px;
   font-size: 15px;
+  font-weight: 700;
   color: var(--text);
   line-height: 1.45;
   overflow-wrap: anywhere;
+}
+
+.ach-row > p {
+  font-weight: 700;
 }
 
 .tick-hint {
@@ -387,6 +395,17 @@ textarea:focus {
     padding: 18px 16px 48px;
   }
 
+  .top {
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+  }
+
+  .brand-logo {
+    width: min(148px, 52vw);
+    max-height: 40px;
+  }
+
   .title,
   #thanks h2 {
     font-size: 22px;
@@ -410,9 +429,5 @@ textarea:focus {
 
   .ach-row p {
     font-size: 13px;
-  }
-
-  .top {
-    gap: 10px;
   }
 }

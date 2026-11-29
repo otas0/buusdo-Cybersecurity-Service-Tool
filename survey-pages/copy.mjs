@@ -107,19 +107,19 @@ export const COPY = {
     kicker: "2.ª ronda · não é o formulário em papel da 1.ª ronda",
     title: "Inquérito do Projeto Comunitário — 2.ª ronda",
     lede:
-      "Este inquérito é para quem já usa o buusdo Cybersecurity Service Tool. As suas respostas são anónimas.",
+      "Este inquérito destina-se a quem já usa o buusdo Cybersecurity Service Tool. As respostas são anónimas.",
     privacy:
-      "Anónimo. Sem nome e sem email. Na caixa opcional, não escreva um nome, email, palavra-passe, ou uma ligação que o identifique.",
+      "Anónimo. Sem nome e sem email. Na caixa opcional, não escreva nome, email, palavra-passe nem uma ligação que o identifique.",
     tickOne: "(Assinale um por pergunta)",
     langLabel: "Língua",
     themeLabel: "Aspeto",
     themeLight: "Claro",
     themeDark: "Escuro",
-    part1: "Parte 1: Sobre Si",
-    part2: "Parte 2: O Que Viu",
+    part1: "Parte 1: Sobre si",
+    part2: "Parte 2: O que viu",
     part3: "Parte 3: Opinião",
     roleLegend: "Função",
-    role: { student: "Aluno", teacher: "Professor", parent: "Encarregado de Educação", other: "Outro" },
+    role: { student: "Aluno", teacher: "Professor", parent: "Encarregado de educação", other: "Outro" },
     surfaceLegend: "Nas últimas duas semanas, qual abriu mais vezes?",
     surface: {
       website: "Sítio (separador com o campo de endereço)",
@@ -185,7 +185,7 @@ export const COPY = {
     improveLabel: "Que mais podemos melhorar?",
     improveOptional: "(Opcional)",
     improvePlaceholder:
-      "Nomeie o ecrã e o que faltava — p.ex. “aviso da extensão: sem chip verificação 123ms”.",
+      "Indique o ecrã e o que faltava — p.ex. “aviso da extensão: sem chip verificação 123ms”.",
     productCta: "Abrir a ferramenta gratuita:",
     submit: "Enviar",
     submitting: "A enviar…",

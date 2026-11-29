@@ -68,6 +68,9 @@ test("Round-2 page mirrors Round-1 form shape and product brand URL", () => {
   const css = readFileSync(join(root, "survey-pages/styles.css"), "utf8");
   assert.match(css, /\.tick\b/);
   assert.match(css, /\[data-theme="light"\] \.choices \.tick/);
+  assert.match(css, /legend[\s\S]*font-weight:\s*700/);
+  assert.match(css, /\.brand-logo[\s\S]*max-height:\s*48px/);
+  assert.match(css, /@media \(max-width: 640px\)[\s\S]*max-height:\s*40px/);
   const js = readFileSync(join(root, "survey-pages/survey.js"), "utf8");
   assert.match(js, /fetch\(/);
   assert.match(js, /SUBMIT_URL/);
@@ -83,10 +86,20 @@ test("Round-2 page mirrors Round-1 form shape and product brand URL", () => {
   assert.equal(favSurvey, favPublic);
   const sync = readFileSync(join(root, "scripts/sync-brand-web-assets.mjs"), "utf8");
   assert.match(sync, /survey-pages\/assets/);
+  assert.match(sync, /fromPlate = process\.argv\.includes\("--from-plate"\)/);
+  assert.match(sync, /explicit flags only/);
+  const extract = readFileSync(join(root, "scripts/extract-wordmark-plate.mjs"), "utf8");
+  assert.match(extract, /Does \*\*not\*\* touch favicon/);
+  assert.doesNotMatch(extract, /writeFileSync\([^\n]*favicon/);
   const tally = readFileSync(join(root, "scripts/survey-round2-tally.mjs"), "utf8");
   assert.match(tally, /Part 1: About You/);
   assert.match(tally, /Part 2: What You Saw/);
   assert.match(tally, /Part 3: Feedback/);
+  const docs = readFileSync(join(root, "docs/SURVEY_ROUND2.md"), "utf8");
+  assert.match(docs, /\?v=` \| When/);
+  assert.match(docs, /plate1/);
+  assert.match(docs, /n ≥ 20/);
+  assert.match(docs, /exhibit/);
 });
 
 test("China notice and privacy stay free of the Round-2 survey", () => {
