@@ -1,0 +1,64 @@
+# Publish survey-pages/ to this repo's GitHub Pages (gh-pages).
+# China notice stays on otas0/buusdocst. This survey must not be copied there.
+name: Pages Survey Round 2
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "survey-pages/**"
+      - "shared/tokens.css"
+      - "public/brand/buusdo-wordmark.svg"
+      - "public/favicon.svg"
+      - ".github/workflows/pages-survey.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-survey
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Refresh instrument tokens and wordmark
+        run: |
+          set -euo pipefail
+          mkdir -p survey-pages/assets
+          cp shared/tokens.css survey-pages/assets/tokens.css
+          cp public/brand/buusdo-wordmark.svg survey-pages/assets/buusdo-wordmark.svg
+          cp public/brand/buusdo-wordmark-on-light.svg survey-pages/assets/buusdo-wordmark-on-light.svg
+          # Survey tab icon = Halt mark (orange), not the gray idle mark.
+          cp public/brand/buusdo-mark-halt.svg survey-pages/assets/favicon-source.svg
+          # Prefer the committed survey favicon (dark second face for tab contrast).
+          test -f survey-pages/assets/favicon.svg
+          touch survey-pages/.nojekyll
+
+      - name: Keep the survey off the China notice tree
+        run: |
+          set -euo pipefail
+          if [ -e china-pages/survey-round2.html ]; then
+            echo "::error::china-pages/survey-round2.html must not ship"
+            exit 1
+          fi
+          if find china-pages -iname '*round2*' -print -quit | grep -q .; then
+            echo "::error::china-pages still contains round2 paths"
+            find china-pages -iname '*round2*'
+            exit 1
+          fi
+          test -f survey-pages/index.html
+          test -f survey-pages/survey.js
+
+      - name: Publish survey-pages to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./survey-pages
+          publish_branch: gh-pages
+          force_orphan: true
+          commit_message: "Publish Round-2 survey"

@@ -169,7 +169,9 @@
     "test:playwright:sticky-top-theme": "PLAYWRIGHT_SKIP_WEBSERVER=1 playwright test playwright/sticky-top-theme-bg.spec.ts",
     "sync:desktop-dist-downloads": "node scripts/sync-desktop-dist-downloads.mjs",
     "test:playwright:extension-popup-xh-st-china": "PLAYWRIGHT_SKIP_WEBSERVER=1 playwright test playwright/extension-popup-xh-st-china-links.spec.ts",
-    "test:playwright:desktop-min-supported-floor": "PLAYWRIGHT_SKIP_WEBSERVER=1 playwright test playwright/desktop-min-supported-floor-smoke.spec.ts"
+    "test:playwright:desktop-min-supported-floor": "PLAYWRIGHT_SKIP_WEBSERVER=1 playwright test playwright/desktop-min-supported-floor-smoke.spec.ts",
+    "survey:round2-tally": "node scripts/survey-round2-tally.mjs",
+    "survey:round2-export": "node scripts/survey-round2-export.mjs"
   },
   "dependencies": {
     "next": "16.3.4",

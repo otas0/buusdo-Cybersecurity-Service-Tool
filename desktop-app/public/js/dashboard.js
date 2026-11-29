@@ -34,6 +34,7 @@ const els = {
   statusHost: document.getElementById("statusHost"),
   statusDetail: document.getElementById("statusDetail"),
   resultDangerLevel: document.getElementById("resultDangerLevel"),
+  resultHaltTiming: document.getElementById("resultHaltTiming"),
   resultIgnoreRisk: document.getElementById("resultIgnoreRisk"),
   resultIgnoreRiskTitle: document.getElementById("resultIgnoreRiskTitle"),
   resultIgnoreRiskBody: document.getElementById("resultIgnoreRiskBody"),
@@ -595,7 +596,7 @@ function wordFor(level) {
   return t(lang, "statusStandby");
 }
 
-function setHaltSurveyBlocks(show) {
+function setHaltSurveyBlocks(show, totalMs) {
   if (els.resultDangerLevel) {
     if (show) {
       els.resultDangerLevel.hidden = false;
@@ -603,6 +604,16 @@ function setHaltSurveyBlocks(show) {
     } else {
       els.resultDangerLevel.hidden = true;
       els.resultDangerLevel.textContent = "";
+    }
+  }
+  if (els.resultHaltTiming) {
+    const ms = Number(totalMs);
+    if (show && Number.isFinite(ms) && ms >= 0) {
+      els.resultHaltTiming.hidden = false;
+      els.resultHaltTiming.textContent = `check ${Math.round(ms)}ms`;
+    } else {
+      els.resultHaltTiming.hidden = true;
+      els.resultHaltTiming.textContent = "";
     }
   }
   if (els.resultIgnoreRisk) {
@@ -619,6 +630,8 @@ function setReadout(level) {
   setHaltSurveyBlocks(shown === "danger");
   renderStatusHostChip();
 }
+
+let lastWebsiteCheckTotalMs = null;
 
 /** Surface WEBSITE_CHECK_URL host on the status chip (not only health toast). */
 function renderStatusHostChip() {
@@ -957,6 +970,7 @@ async function runWebsiteCheck() {
     }
     const level = data.analysis.risk?.level || "?";
     const total = data.analysis.timing?.totalMs;
+    lastWebsiteCheckTotalMs = total == null ? null : Number(total);
     const host = String(data.analysis.parsed?.hostname || data.analysis.parsed?.registrableDomain || "")
       .toLowerCase()
       .replace(/\.$/, "");
@@ -965,6 +979,7 @@ async function runWebsiteCheck() {
     if (host) rememberWebCheck(host, level);
     const readout = riskLevelToReadout(level);
     setReadout(readout);
+    if (readout === "danger") setHaltSurveyBlocks(true, lastWebsiteCheckTotalMs);
     if (readout === "danger") els.statusDetail.textContent = t(lang, "detailDanger");
     else if (readout === "caution") els.statusDetail.textContent = t(lang, "detailCaution");
     else if (readout === "safe") els.statusDetail.textContent = t(lang, "detailSafe");
