@@ -10,7 +10,7 @@ export const COPY = {
   en: {
     htmlLang: "en",
     pageTitle: "Round 2 survey · buusdo Cybersecurity Service Tool",
-    kicker: "Round 2 · not the Round 1 paper form",
+    kicker: "Round 2",
     title: "Community Project Survey — Round 2",
     lede:
       "This survey is for people already using buusdo Cybersecurity Service Tool. Your answers are anonymous.",
@@ -104,7 +104,7 @@ export const COPY = {
   "pt-PT": {
     htmlLang: "pt-PT",
     pageTitle: "Inquérito da 2.ª ronda · buusdo Cybersecurity Service Tool",
-    kicker: "2.ª ronda · não é o formulário em papel da 1.ª ronda",
+    kicker: "2.ª ronda",
     title: "Inquérito do Projeto Comunitário — 2.ª ronda",
     lede:
       "Este inquérito destina-se a quem já usa o buusdo Cybersecurity Service Tool. As respostas são anónimas.",
@@ -198,7 +198,7 @@ export const COPY = {
   zh: {
     htmlLang: "zh-Hans",
     pageTitle: "第二轮问卷 · buusdo Cybersecurity Service Tool",
-    kicker: "第二轮 · 不是第一轮纸质 PDF",
+    kicker: "第二轮",
     title: "社区项目调查问卷 — 第二轮",
     lede: "本问卷面向已经在使用 buusdo Cybersecurity Service Tool 的用户。您的回答将完全匿名。",
     privacy: "匿名。不收集姓名，也不收集邮箱。选填框里不要写姓名、邮箱、密码，或能认出你的链接。",
