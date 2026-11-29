@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="buusdo">
+  <title>buusdo</title>
+  <!-- Same card geometry as public/brand/buusdo-mark-halt.svg; dark second face so the tab icon stays visible. -->
+  <polygon fill="#ff4d00" points="6.00,15.78 58.00,11.89 58.00,52.11 6.00,50.94"/>
+  <polygon fill="#0e0e0e" points="6.00,15.87 36.94,16.51 58.00,51.94 6.00,50.66"/>
+</svg>

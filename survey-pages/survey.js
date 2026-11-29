@@ -1,0 +1,227 @@
+import { SUBMIT_URL } from "./config.mjs";
+import { COPY } from "./copy.mjs";
+import { buildRecord, missingFields, sawWarning } from "./survey-model.mjs";
+
+const LANG_KEY = "buusdocst-survey-r2-lang";
+const THEME_KEY = "buusdocst-survey-r2-theme";
+
+const form = document.querySelector("#survey-form");
+const thanks = document.querySelector("#thanks");
+const achBlock = document.querySelector("#ach-block");
+const afterBlock = document.querySelector("#after-block");
+const errorEl = document.querySelector("#form-error");
+const submitBtn = document.querySelector('[data-testid="survey-submit"]');
+const themeBtn = document.querySelector("#theme-toggle");
+const wordmark = document.querySelector("img[data-brand-wordmark]");
+
+let lang = "en";
+let sending = false;
+
+function readTheme() {
+  try {
+    const v = localStorage.getItem(THEME_KEY);
+    if (v === "light" || v === "dark") return v;
+  } catch {
+    /* ignore */
+  }
+  return "dark";
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.style.colorScheme = theme;
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    /* ignore */
+  }
+  const dark = wordmark?.getAttribute("data-src-dark") || "./assets/buusdo-wordmark.svg";
+  const light =
+    wordmark?.getAttribute("data-src-light") || "./assets/buusdo-wordmark-on-light.svg";
+  if (wordmark) wordmark.setAttribute("src", theme === "light" ? light : dark);
+  const copy = COPY[lang];
+  const next = theme === "dark" ? copy.themeLight : copy.themeDark;
+  themeBtn.textContent = next;
+  themeBtn.setAttribute("aria-label", `${copy.themeLabel}: ${next}`);
+  themeBtn.setAttribute("title", `${copy.themeLabel} — ${next}`);
+  themeBtn.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
+}
+
+function choice(name, value, label) {
+  const id = `${name}-${value}`;
+  const wrap = document.createElement("label");
+  wrap.htmlFor = id;
+  const input = document.createElement("input");
+  input.type = "radio";
+  input.name = name;
+  input.id = id;
+  input.value = value;
+  wrap.append(input, document.createTextNode(label));
+  return wrap;
+}
+
+function fillChoices(container, name, entries) {
+  container.replaceChildren();
+  for (const [value, label] of entries) {
+    container.append(choice(name, value, label));
+  }
+}
+
+function paintAch(copy) {
+  const host = document.querySelector("#ach-rows");
+  host.replaceChildren();
+  for (const [id, prompt] of Object.entries(copy.ach)) {
+    const row = document.createElement("div");
+    row.className = "ach-row";
+    row.dataset.testid = `survey-ach-${id}`;
+    const text = document.createElement("p");
+    text.textContent = prompt;
+    const choices = document.createElement("div");
+    choices.className = "choices";
+    for (const [value, label] of Object.entries(copy.achScale)) {
+      choices.append(choice(`ach_${id}`, value, label));
+    }
+    row.append(text, choices);
+    host.append(row);
+  }
+}
+
+function applyCopy() {
+  const copy = COPY[lang];
+  document.documentElement.lang = copy.htmlLang;
+  document.title = copy.pageTitle;
+  document.querySelector("[data-testid='survey-lang']")?.setAttribute("aria-label", copy.langLabel);
+  for (const el of document.querySelectorAll("[data-i]")) {
+    const key = el.getAttribute("data-i");
+    if (typeof copy[key] === "string") el.textContent = copy[key];
+  }
+  document.querySelector("#improve").placeholder = copy.improvePlaceholder;
+  document.querySelector("#again").textContent = copy.again;
+  for (const button of document.querySelectorAll(".lang-switch button")) {
+    if (button.dataset.lang === lang) button.setAttribute("aria-current", "true");
+    else button.removeAttribute("aria-current");
+  }
+  fillChoices(document.querySelector("#surface-choices"), "surface", Object.entries(copy.surface));
+  fillChoices(document.querySelector("#sites-choices"), "sites_checked", Object.entries(copy.sites));
+  fillChoices(document.querySelector("#warning-choices"), "warning_kind", Object.entries(copy.warning));
+  fillChoices(document.querySelector("#after-choices"), "after_warning", Object.entries(copy.after));
+  fillChoices(document.querySelector("#find-choices"), "find_check", Object.entries(copy.find));
+  fillChoices(document.querySelector("#useful-choices"), "tool_useful", Object.entries(copy.useful));
+  fillChoices(document.querySelector("#role-choices"), "role", Object.entries(copy.role));
+  paintAch(copy);
+  applyTheme(readTheme());
+}
+
+function readForm() {
+  const data = new FormData(form);
+  const input = { form_lang: lang, improve: data.get("improve") || "" };
+  for (const key of [
+    "surface",
+    "sites_checked",
+    "warning_kind",
+    "after_warning",
+    "find_check",
+    "tool_useful",
+    "role"
+  ]) {
+    input[key] = String(data.get(key) || "");
+  }
+  for (const el of form.querySelectorAll('input[name^="ach_"]')) {
+    if (el.checked) input[el.name] = el.value;
+  }
+  return input;
+}
+
+function syncWarningBlocks() {
+  const kind = form.querySelector('input[name="warning_kind"]:checked')?.value;
+  const show = sawWarning(kind);
+  achBlock.hidden = !show;
+  afterBlock.hidden = !show;
+}
+
+function setLang(next) {
+  if (!COPY[next]) return;
+  lang = next;
+  localStorage.setItem(LANG_KEY, next);
+  const previous = readForm();
+  applyCopy();
+  for (const [key, value] of Object.entries(previous)) {
+    if (!value || key === "form_lang" || key === "improve") continue;
+    const input = form.querySelector(`input[name="${CSS.escape(key)}"][value="${CSS.escape(value)}"]`);
+    if (input) input.checked = true;
+  }
+  document.querySelector("#improve").value = previous.improve || "";
+  syncWarningBlocks();
+}
+
+function showError(message) {
+  errorEl.hidden = false;
+  errorEl.textContent = message;
+}
+
+form.addEventListener("change", (event) => {
+  if (event.target?.name === "warning_kind") syncWarningBlocks();
+});
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (sending) return;
+  const record = buildRecord(readForm());
+  const missing = missingFields(record);
+  if (missing.length) {
+    showError(COPY[lang].requiredHint);
+    const first = form.querySelector(`[name="${CSS.escape(missing[0])}"]`);
+    first?.focus();
+    return;
+  }
+  errorEl.hidden = true;
+  sending = true;
+  submitBtn.disabled = true;
+  submitBtn.textContent = COPY[lang].submitting;
+  try {
+    const res = await fetch(SUBMIT_URL, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(record)
+    });
+    const payload = await res.json().catch(() => ({}));
+    if (!res.ok || !payload.ok) {
+      throw new Error(payload.error || "send_failed");
+    }
+    form.hidden = true;
+    thanks.hidden = false;
+    document.querySelector(".lede").hidden = true;
+    document.querySelector(".privacy").hidden = true;
+    thanks.scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch {
+    showError(COPY[lang].sendFail);
+  } finally {
+    sending = false;
+    submitBtn.disabled = false;
+    submitBtn.textContent = COPY[lang].submit;
+  }
+});
+
+document.querySelector("#again").addEventListener("click", () => {
+  form.reset();
+  form.hidden = false;
+  thanks.hidden = true;
+  document.querySelector(".lede").hidden = false;
+  document.querySelector(".privacy").hidden = false;
+  syncWarningBlocks();
+  form.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+themeBtn.addEventListener("click", () => {
+  applyTheme(readTheme() === "dark" ? "light" : "dark");
+});
+
+for (const button of document.querySelectorAll(".lang-switch button")) {
+  button.addEventListener("click", () => setLang(button.dataset.lang));
+}
+
+const stored = localStorage.getItem(LANG_KEY);
+const nav = (navigator.language || "").toLowerCase();
+const initial =
+  stored && COPY[stored] ? stored : nav.startsWith("zh") ? "zh" : nav.startsWith("pt") ? "pt-PT" : "en";
+setLang(initial);

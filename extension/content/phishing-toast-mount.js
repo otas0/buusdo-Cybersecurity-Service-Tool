@@ -259,6 +259,15 @@
     }
     el.appendChild(steps);
 
+    const ms = Number(opts?.totalMs);
+    if (Number.isFinite(ms) && ms >= 0) {
+      const timing = doc.createElement("p");
+      timing.className = "portugal-cp-shield-toast__timing";
+      timing.setAttribute("data-testid", "halt-timing-chip");
+      timing.textContent = `check ${Math.round(ms)}ms`;
+      el.appendChild(timing);
+    }
+
     return el;
   }
 

@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "buusdocst-survey-r2",
+  "main": "worker.js",
+  "compatibility_date": "2025-10-01",
+  "workers_dev": true,
+  "kv_namespaces": [
+    {
+      "binding": "SURVEY_ROUND2",
+      "id": "8d1148d3ac9842d59c35b22c62894724",
+      "preview_id": "b0945bb08d3446d5ba1b6da962e3c142"
+    }
+  ]
+}

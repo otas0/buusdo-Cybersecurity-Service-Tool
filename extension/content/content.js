@@ -202,7 +202,11 @@
         console.warn("[buusdo] phishing-toast-mount.js missing — skip Halt toast");
         return;
       }
-      el = mount.buildPhishingToast(document, { lang });
+      const totalMs = Number(payload.totalMs);
+      el = mount.buildPhishingToast(document, {
+        lang,
+        totalMs: Number.isFinite(totalMs) ? totalMs : undefined
+      });
     } else {
       const table = TRACKER_COPY[lang] || TRACKER_COPY.en;
       const text = (count === 1 ? table.tracker : table.trackers).replace("{n}", String(count));

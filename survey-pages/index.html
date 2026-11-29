@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="index,follow" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      name="description"
+      content="Round 2 survey for people already using buusdo Cybersecurity Service Tool. Did Round 1 land, and what should improve?"
+    />
+    <title>Round 2 survey · buusdo Cybersecurity Service Tool</title>
+    <link rel="icon" href="./assets/favicon.svg?v=halt" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("buusdocst-survey-r2-theme");
+          if (t === "light" || t === "dark") {
+            document.documentElement.dataset.theme = t;
+            document.documentElement.style.colorScheme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="shell" data-testid="survey-round2">
+      <header class="top">
+        <h1 class="brand-lockup" aria-label="buusdo Cybersecurity Service Tool">
+          <img
+            class="brand-logo"
+            data-brand-wordmark="1"
+            data-src-dark="./assets/buusdo-wordmark.svg"
+            data-src-light="./assets/buusdo-wordmark-on-light.svg"
+            src="./assets/buusdo-wordmark.svg"
+            width="168"
+            height="57"
+            alt=""
+            aria-hidden="true"
+          />
+        </h1>
+        <div class="top-end">
+          <p class="lang-switch" data-testid="survey-lang" role="group" aria-label="Language">
+            <button type="button" data-lang="zh">中文</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" data-lang="en">EN</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" data-lang="pt-PT">pt</button>
+          </p>
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            data-testid="survey-theme"
+            aria-pressed="false"
+          ></button>
+        </div>
+      </header>
+
+      <p class="kicker" data-i="kicker" data-testid="survey-kicker"></p>
+      <h2 class="title" data-i="title"></h2>
+      <p class="lede" data-i="lede"></p>
+      <p class="privacy" data-i="privacy" data-testid="survey-privacy"></p>
+
+      <form id="survey-form" novalidate>
+        <fieldset data-testid="survey-surface">
+          <legend data-i="surfaceLegend"></legend>
+          <div class="choices" id="surface-choices"></div>
+        </fieldset>
+
+        <fieldset data-testid="survey-sites">
+          <legend data-i="sitesLegend"></legend>
+          <div class="choices" id="sites-choices"></div>
+        </fieldset>
+
+        <fieldset data-testid="survey-warning">
+          <legend data-i="warningLegend"></legend>
+          <div class="choices" id="warning-choices"></div>
+        </fieldset>
+
+        <section id="ach-block" data-testid="survey-achievements" hidden>
+          <h3 data-i="achIntro"></h3>
+          <div id="ach-rows"></div>
+        </section>
+
+        <fieldset id="after-block" data-testid="survey-after" hidden>
+          <legend data-i="afterLegend"></legend>
+          <div class="choices" id="after-choices"></div>
+        </fieldset>
+
+        <fieldset data-testid="survey-find">
+          <legend data-i="findLegend"></legend>
+          <div class="choices" id="find-choices"></div>
+        </fieldset>
+
+        <fieldset data-testid="survey-useful">
+          <legend data-i="usefulLegend"></legend>
+          <div class="choices" id="useful-choices"></div>
+        </fieldset>
+
+        <fieldset data-testid="survey-role">
+          <legend data-i="roleLegend"></legend>
+          <div class="choices" id="role-choices"></div>
+        </fieldset>
+
+        <label class="improve" for="improve" data-testid="survey-improve">
+          <span class="improve-label" data-i="improveLabel"></span>
+          <span class="optional" data-i="improveOptional"></span>
+          <textarea id="improve" name="improve" maxlength="800" rows="4"></textarea>
+        </label>
+
+        <p class="form-error" id="form-error" hidden></p>
+        <div class="actions">
+          <button class="primary-button" type="submit" data-i="submit" data-testid="survey-submit"></button>
+        </div>
+      </form>
+
+      <section id="thanks" data-testid="survey-thanks" hidden>
+        <h2 data-i="thanksTitle"></h2>
+        <p data-i="thanksBody"></p>
+        <div class="actions">
+          <button class="ghost-button" type="button" id="again" data-testid="survey-again"></button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./survey.js"></script>
+  </body>
+</html>
