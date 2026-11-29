@@ -2,17 +2,26 @@
 
 **Public form (GitHub Pages):** https://otas0.github.io/buusdo-Cybersecurity-Service-Tool/
 
+**Product site (same brand / favicon):** https://buusdocst.mtsu.workers.dev
+
 **Ingest Worker:** https://buusdocst-survey-r2.mtsu.workers.dev  
 Source: `survey-pages/` (form) + `survey-ingest/` (KV store).
+
+## Form shape (mirrors Round-1 paper)
+
+- One language on screen (中文 / EN / pt) — not trilingual lines.
+- Parts: About You → What You Saw → Feedback.
+- Tick-one radios; anonymous opening; optional free-text at the end.
+- Favicon + wordmark match `public/` (same as the product Worker site).
 
 ## What it asks
 
 People already using the tool:
 
-1. Which surface they used most (website / extension / desktop).
+1. Role (optional) and which surface they used most.
 2. About how many sites they checked.
 3. Whether they saw Halt, caution, both, or none.
-4. If they saw a warning: concrete yes / partly / no on Round-1 Halt chrome (danger level, ignore risk, next steps, why flagged, report, timing, honest limits, official verify, looks-real).
+4. If they saw a warning: concrete yes / partly / no on Halt chrome (danger level, ignore risk, next steps, why flagged, report, timing, honest limits, official verify, looks-real).
 5. What they did after the last warning.
 6. Whether they could find where to start a check.
 7. How useful it is for deciding trust.

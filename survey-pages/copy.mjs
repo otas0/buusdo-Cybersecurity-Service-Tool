@@ -1,22 +1,30 @@
 /**
- * Round-2 survey copy. EN, pt-PT, zh-Hans.
- * Each Halt question quotes the exact product string from i18n / toast.
+ * Round-2 survey copy. EN, pt-PT, zh-Hans — one language on screen at a time.
+ * Layout mirrors Round-1 paper form: Parts, tick-one, anonymous open, optional end box.
+ * Achievement prompts still quote live product strings.
  */
+
+export const PRODUCT_URL = "https://buusdocst.mtsu.workers.dev";
 
 export const COPY = {
   en: {
     htmlLang: "en",
     pageTitle: "Round 2 survey · buusdo Cybersecurity Service Tool",
-    kicker: "Round 2 · open",
-    title: "You already use the tool. Did you see these exact pieces?",
+    title: "Community Project Survey — Round 2",
     lede:
-      "Answer from the last real check you remember. Quote marks below match the live product wording.",
+      "This survey is for people already using buusdo Cybersecurity Service Tool. Your answers are anonymous.",
     privacy:
-      "Anonymous. No name and no email. Answers go to our survey store. In the optional box, do not write a name, email, password, or a link that identifies you.",
+      "Anonymous. No name and no email. Do not write a name, email, password, or a link that identifies you in the optional box.",
+    tickOne: "(Tick one)",
     langLabel: "Language",
     themeLabel: "Appearance",
     themeLight: "Light",
     themeDark: "Dark",
+    part1: "Part 1: About You",
+    part2: "Part 2: What You Saw",
+    part3: "Part 3: Feedback",
+    roleLegend: "Role",
+    role: { student: "Student", teacher: "Teacher", parent: "Parent", other: "Other" },
     surfaceLegend: "In the last two weeks, which one did you open most often?",
     surface: {
       website: "Website (browser tab with the address field)",
@@ -78,34 +86,38 @@ export const COPY = {
     },
     usefulLegend:
       "After at least one real host check, how useful was the result for deciding whether to trust that address?",
-    useful: { extremely: "Extremely", somewhat: "Somewhat", not_really: "Not really" },
-    roleLegend: "Role (optional)",
-    role: { student: "Student", teacher: "Teacher", parent: "Parent", other: "Other" },
+    useful: { extremely: "Extremely useful", somewhat: "Somewhat useful", not_really: "Not useful" },
     improveLabel: "What else can we improve?",
-    improveOptional: "Optional. One concrete change only.",
+    improveOptional: "(Optional)",
     improvePlaceholder:
       "Name the screen and the missing piece — e.g. “extension toast: no check 123ms chip”.",
+    productCta: "Open the free tool:",
     submit: "Submit",
     submitting: "Sending…",
-    requiredHint: "Choose an answer for each required row.",
+    requiredHint: "Tick one answer for each required question.",
     sendFail: "Could not send. Check your network and try again.",
-    thanksTitle: "Sent. Thank you.",
+    thanksTitle: "Thank you!",
     thanksBody: "Your answer is stored online. You can close this page.",
     again: "Submit another answer"
   },
   "pt-PT": {
     htmlLang: "pt-PT",
     pageTitle: "Inquérito da 2.ª ronda · buusdo Cybersecurity Service Tool",
-    kicker: "2.ª ronda · aberta",
-    title: "Já usa a ferramenta. Viu estas peças exactas?",
+    title: "Inquérito do Projeto Comunitário — 2.ª ronda",
     lede:
-      "Responda a partir da última verificação real de que se lembra. As aspas abaixo são o texto do produto.",
+      "Este inquérito é para quem já usa o buusdo Cybersecurity Service Tool. As suas respostas são anónimas.",
     privacy:
-      "Anónimo. Sem nome e sem email. As respostas vão para o nosso armazenamento do inquérito. Na caixa opcional, não escreva um nome, email, palavra-passe, ou uma ligação que o identifique.",
+      "Anónimo. Sem nome e sem email. Na caixa opcional, não escreva um nome, email, palavra-passe, ou uma ligação que o identifique.",
+    tickOne: "(Assinale um)",
     langLabel: "Língua",
     themeLabel: "Aspeto",
     themeLight: "Claro",
     themeDark: "Escuro",
+    part1: "Parte 1: Sobre Si",
+    part2: "Parte 2: O Que Viu",
+    part3: "Parte 3: Opinião",
+    roleLegend: "Função",
+    role: { student: "Aluno", teacher: "Professor", parent: "Encarregado de Educação", other: "Outro" },
     surfaceLegend: "Nas últimas duas semanas, qual abriu mais vezes?",
     surface: {
       website: "Sítio (separador com o campo de endereço)",
@@ -167,33 +179,36 @@ export const COPY = {
     },
     usefulLegend:
       "Depois de pelo menos uma verificação a um host real, quão útil foi o resultado para decidir se confia nesse endereço?",
-    useful: { extremely: "Muito", somewhat: "Algo", not_really: "Pouco" },
-    roleLegend: "Papel (opcional)",
-    role: { student: "Aluno", teacher: "Professor", parent: "Pai ou mãe", other: "Outro" },
+    useful: { extremely: "Extremamente útil", somewhat: "Razoavelmente útil", not_really: "Pouco útil" },
     improveLabel: "Que mais podemos melhorar?",
-    improveOptional: "Opcional. Só uma mudança concreta.",
+    improveOptional: "(Opcional)",
     improvePlaceholder:
       "Nomeie o ecrã e o que faltava — p.ex. “aviso da extensão: sem chip verificação 123ms”.",
+    productCta: "Abrir a ferramenta gratuita:",
     submit: "Enviar",
     submitting: "A enviar…",
-    requiredHint: "Escolha uma resposta em cada linha obrigatória.",
+    requiredHint: "Assinale uma resposta em cada pergunta obrigatória.",
     sendFail: "Não foi possível enviar. Verifique a rede e tente outra vez.",
-    thanksTitle: "Enviado. Obrigado.",
+    thanksTitle: "Obrigado!",
     thanksBody: "A sua resposta ficou guardada online. Pode fechar esta página.",
     again: "Enviar outra resposta"
   },
   zh: {
     htmlLang: "zh-Hans",
     pageTitle: "第二轮问卷 · buusdo Cybersecurity Service Tool",
-    kicker: "第二轮 · 开放填写",
-    title: "你已经在用这个工具了。下面这些原文，你看到了吗？",
-    lede: "请按你记得的上一次真实检查来答。下面引号里的文字与产品界面一致。",
-    privacy:
-      "匿名。不收集姓名，也不收集邮箱。答案会提交到线上问卷存储。选填框里不要写姓名、邮箱、密码，或能认出你的链接。",
+    title: "社区项目调查问卷 — 第二轮",
+    lede: "本问卷面向已经在使用 buusdo Cybersecurity Service Tool 的用户。您的回答将完全匿名。",
+    privacy: "匿名。不收集姓名，也不收集邮箱。选填框里不要写姓名、邮箱、密码，或能认出你的链接。",
+    tickOne: "（请单选）",
     langLabel: "语言",
     themeLabel: "外观",
     themeLight: "浅色",
     themeDark: "深色",
+    part1: "第 1 部分：关于您",
+    part2: "第 2 部分：您看到了什么",
+    part3: "第 3 部分：反馈",
+    roleLegend: "身份",
+    role: { student: "学生", teacher: "老师/职员", parent: "家长", other: "其他" },
     surfaceLegend: "最近两周，你打开最多的是哪一端？",
     surface: {
       website: "网站（有地址输入框的那个页面）",
@@ -250,17 +265,16 @@ export const COPY = {
       no: "找不到——不知道从哪里开始检查"
     },
     usefulLegend: "至少查过一个真实主机名之后，结果对你判断能不能信这个地址有用吗？",
-    useful: { extremely: "非常有用", somewhat: "有一些用", not_really: "不太有用" },
-    roleLegend: "身份（选填）",
-    role: { student: "学生", teacher: "老师", parent: "家长", other: "其他" },
+    useful: { extremely: "非常有用", somewhat: "有一些用", not_really: "没什么用" },
     improveLabel: "还有什么我们可以改进的？",
-    improveOptional: "选填。只写一件具体的事。",
+    improveOptional: "（选填）",
     improvePlaceholder: "写明哪个屏幕缺了什么——例如「扩展提示：没有检查 123ms」。",
+    productCta: "打开免费工具：",
     submit: "提交",
     submitting: "提交中…",
-    requiredHint: "每一项必填都要选一个答案。",
+    requiredHint: "每一项必填都请单选一个答案。",
     sendFail: "发送失败。请检查网络后重试。",
-    thanksTitle: "已提交。谢谢。",
+    thanksTitle: "感谢您的参与！",
     thanksBody: "你的答案已保存在线上。可以关闭这个页面。",
     again: "再填一份"
   }

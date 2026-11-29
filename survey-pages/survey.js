@@ -1,5 +1,5 @@
 import { SUBMIT_URL } from "./config.mjs";
-import { COPY } from "./copy.mjs";
+import { COPY, PRODUCT_URL } from "./copy.mjs";
 import { buildRecord, missingFields, sawWarning } from "./survey-model.mjs";
 
 const LANG_KEY = "buusdocst-survey-r2-lang";
@@ -56,7 +56,13 @@ function choice(name, value, label) {
   input.name = name;
   input.id = id;
   input.value = value;
-  wrap.append(input, document.createTextNode(label));
+  const tick = document.createElement("span");
+  tick.className = "tick";
+  tick.setAttribute("aria-hidden", "true");
+  const text = document.createElement("span");
+  text.className = "choice-text";
+  text.textContent = label;
+  wrap.append(input, tick, text);
   return wrap;
 }
 
@@ -101,13 +107,13 @@ function applyCopy() {
     if (button.dataset.lang === lang) button.setAttribute("aria-current", "true");
     else button.removeAttribute("aria-current");
   }
+  fillChoices(document.querySelector("#role-choices"), "role", Object.entries(copy.role));
   fillChoices(document.querySelector("#surface-choices"), "surface", Object.entries(copy.surface));
   fillChoices(document.querySelector("#sites-choices"), "sites_checked", Object.entries(copy.sites));
   fillChoices(document.querySelector("#warning-choices"), "warning_kind", Object.entries(copy.warning));
   fillChoices(document.querySelector("#after-choices"), "after_warning", Object.entries(copy.after));
   fillChoices(document.querySelector("#find-choices"), "find_check", Object.entries(copy.find));
   fillChoices(document.querySelector("#useful-choices"), "tool_useful", Object.entries(copy.useful));
-  fillChoices(document.querySelector("#role-choices"), "role", Object.entries(copy.role));
   paintAch(copy);
   applyTheme(readTheme());
 }
@@ -159,6 +165,13 @@ function showError(message) {
   errorEl.textContent = message;
 }
 
+function setIntroHidden(hidden) {
+  for (const sel of [".lede", ".privacy", ".title"]) {
+    const el = document.querySelector(sel);
+    if (el) el.hidden = hidden;
+  }
+}
+
 form.addEventListener("change", (event) => {
   if (event.target?.name === "warning_kind") syncWarningBlocks();
 });
@@ -190,8 +203,7 @@ form.addEventListener("submit", async (event) => {
     }
     form.hidden = true;
     thanks.hidden = false;
-    document.querySelector(".lede").hidden = true;
-    document.querySelector(".privacy").hidden = true;
+    setIntroHidden(true);
     thanks.scrollIntoView({ behavior: "smooth", block: "start" });
   } catch {
     showError(COPY[lang].sendFail);
@@ -206,8 +218,7 @@ document.querySelector("#again").addEventListener("click", () => {
   form.reset();
   form.hidden = false;
   thanks.hidden = true;
-  document.querySelector(".lede").hidden = false;
-  document.querySelector(".privacy").hidden = false;
+  setIntroHidden(false);
   syncWarningBlocks();
   form.scrollIntoView({ behavior: "smooth", block: "start" });
 });
@@ -218,6 +229,14 @@ themeBtn.addEventListener("click", () => {
 
 for (const button of document.querySelectorAll(".lang-switch button")) {
   button.addEventListener("click", () => setLang(button.dataset.lang));
+}
+
+// Keep product URL constant (not localized).
+for (const a of document.querySelectorAll(
+  '[data-testid="survey-product-link"], [data-testid="survey-product-url"]'
+)) {
+  a.setAttribute("href", PRODUCT_URL);
+  if (a.dataset.testid === "survey-product-url") a.textContent = PRODUCT_URL;
 }
 
 const stored = localStorage.getItem(LANG_KEY);

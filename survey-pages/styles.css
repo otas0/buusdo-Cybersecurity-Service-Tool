@@ -14,7 +14,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -25,7 +25,7 @@ textarea {
 }
 
 .shell {
-  max-width: 760px;
+  max-width: 720px;
   margin: 0 auto;
   padding: 28px 22px 64px;
 }
@@ -37,6 +37,11 @@ textarea {
   gap: 16px;
   padding-bottom: 18px;
   border-bottom: 1px solid var(--line);
+}
+
+.brand-link {
+  display: inline-flex;
+  text-decoration: none;
 }
 
 .brand-logo {
@@ -87,83 +92,131 @@ textarea {
   color: var(--halt);
 }
 
-.kicker {
-  margin: 22px 0 8px;
-  color: var(--halt);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
 .title {
-  margin: 0 0 12px;
-  font-size: 28px;
+  margin: 22px 0 12px;
+  font-size: 26px;
   font-weight: 560;
   letter-spacing: -0.02em;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .lede,
 .privacy {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   color: var(--muted);
 }
 
 .privacy {
-  margin-top: 4px;
-  padding-top: 14px;
+  padding-bottom: 8px;
+}
+
+.part {
+  margin-top: 28px;
+  padding-top: 8px;
   border-top: 1px solid var(--line);
 }
 
+.part-title {
+  margin: 0 0 14px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
 fieldset {
-  margin: 22px 0 0;
+  margin: 18px 0 0;
   padding: 0;
   border: 0;
 }
 
 legend,
 .improve-label,
-#ach-block h3 {
+.ach-intro {
   display: block;
   margin: 0 0 10px;
-  font-size: 16px;
+  font-size: 15px;
   color: var(--text);
+}
+
+.tick-hint {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
 }
 
 .choices {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .choices label {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 4px;
   cursor: pointer;
+  color: var(--text);
 }
 
-.choices label:has(input:checked) {
-  border-color: var(--halt);
+.choices label:hover {
   color: var(--text);
+}
+
+/* Paper-form tick box (Round-1 style), one language at a time */
+.choices .tick {
+  flex: 0 0 auto;
+  width: 1.05em;
+  height: 1.05em;
+  margin-top: 0.2em;
+  border: 1.5px solid var(--muted);
+  background: transparent;
+  border-radius: 0;
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
+  font-size: 12px;
+  color: transparent;
+}
+
+.choices label:has(input:checked) .tick {
+  border-color: var(--halt);
+  color: var(--halt);
+}
+
+.choices label:has(input:checked) .tick::before {
+  content: "✓";
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .choices input {
   position: absolute;
   opacity: 0;
+  width: 1px;
+  height: 1px;
   pointer-events: none;
 }
 
-.choices label:focus-within {
+.choices label:focus-within .tick {
   outline: 1px solid var(--halt);
   outline-offset: 2px;
 }
 
+.choice-text {
+  flex: 1;
+  min-width: 0;
+}
+
 #ach-block {
-  margin-top: 26px;
+  margin-top: 20px;
+}
+
+.ach-intro {
+  color: var(--muted);
 }
 
 .ach-row {
@@ -175,25 +228,27 @@ legend,
 
 .ach-row p {
   margin: 0;
+  font-size: 14px;
+}
+
+.ach-row .choices {
+  gap: 2px;
 }
 
 .ach-row .choices label {
-  min-height: 36px;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  padding: 4px;
+  font-size: 14px;
 }
 
 .improve {
   display: grid;
-  gap: 8px;
-  margin-top: 26px;
+  gap: 6px;
+  margin-top: 22px;
 }
 
 .optional {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 textarea {
@@ -203,6 +258,7 @@ textarea {
   border-radius: 0;
   background: var(--bg-elev);
   resize: vertical;
+  min-height: 7.5rem;
 }
 
 textarea:focus {
@@ -266,8 +322,25 @@ textarea:focus {
 
 #thanks h2 {
   margin: 28px 0 10px;
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 560;
+}
+
+.foot {
+  margin-top: 36px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.foot a {
+  color: var(--text);
+  word-break: break-all;
+}
+
+.foot a:hover {
+  color: var(--halt);
 }
 
 @media (max-width: 640px) {
@@ -277,7 +350,7 @@ textarea:focus {
 
   .title,
   #thanks h2 {
-    font-size: 24px;
+    font-size: 22px;
   }
 
   .top {

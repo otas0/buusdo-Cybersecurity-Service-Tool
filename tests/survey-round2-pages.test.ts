@@ -19,6 +19,9 @@ test("Round-2 copy asks concrete Halt chrome, plus optional improve, in EN / pt-
   for (const lang of ["en", "pt-PT", "zh"] as const) {
     const copy = COPY[lang];
     assert.ok(copy.title.trim());
+    assert.ok(copy.part1 && copy.part2 && copy.part3);
+    assert.ok(copy.tickOne.trim());
+    assert.match(copy.lede, /anonymous|anónim|匿名/i);
     assert.ok(copy.achIntro.trim());
     assert.equal(Object.keys(copy.ach).length, ACH_IDS.length);
     for (const id of ACH_IDS) {
@@ -41,21 +44,33 @@ test("Round-2 copy asks concrete Halt chrome, plus optional improve, in EN / pt-
   assert.match(COPY.zh.findLegend, /检查网站/);
 });
 
-test("Round-2 page submits online, supports theme, and does not ask for email", () => {
+test("Round-2 page mirrors Round-1 form shape and product brand URL", () => {
   const html = readFileSync(join(root, "survey-pages/index.html"), "utf8");
   assert.match(html, /data-testid="survey-round2"/);
+  assert.match(html, /data-testid="survey-part1"/);
+  assert.match(html, /data-testid="survey-part2"/);
+  assert.match(html, /data-testid="survey-part3"/);
   assert.match(html, /data-testid="survey-improve"/);
   assert.match(html, /data-testid="survey-theme"/);
+  assert.match(html, /data-testid="survey-lang"/);
   assert.match(html, /name="improve"/);
+  assert.match(html, /buusdocst\.mtsu\.workers\.dev/);
+  assert.match(html, /assets\/favicon\.svg/);
   assert.doesNotMatch(html, /type="email"|name="email"/i);
   assert.doesNotMatch(html, /survey-export|survey-download|survey-copy/i);
+  const css = readFileSync(join(root, "survey-pages/styles.css"), "utf8");
+  assert.match(css, /\.tick\b/);
   const js = readFileSync(join(root, "survey-pages/survey.js"), "utf8");
   assert.match(js, /fetch\(/);
   assert.match(js, /SUBMIT_URL/);
+  assert.match(js, /className = "tick"/);
   assert.match(js, /buusdocst-survey-r2-theme/);
   assert.doesNotMatch(js, /toCsv|Download CSV|localStorage\.getItem\("buusdocst-survey-r2-v1"\)/);
   const config = readFileSync(join(root, "survey-pages/config.mjs"), "utf8");
   assert.match(config, /buusdocst-survey-r2.*workers\.dev/);
+  const favSurvey = readFileSync(join(root, "survey-pages/assets/favicon.svg"), "utf8");
+  const favPublic = readFileSync(join(root, "public/favicon.svg"), "utf8");
+  assert.equal(favSurvey, favPublic);
 });
 
 test("China notice and privacy stay free of the Round-2 survey", () => {
