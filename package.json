@@ -171,7 +171,8 @@
     "test:playwright:extension-popup-xh-st-china": "PLAYWRIGHT_SKIP_WEBSERVER=1 playwright test playwright/extension-popup-xh-st-china-links.spec.ts",
     "test:playwright:desktop-min-supported-floor": "PLAYWRIGHT_SKIP_WEBSERVER=1 playwright test playwright/desktop-min-supported-floor-smoke.spec.ts",
     "survey:round2-tally": "node scripts/survey-round2-tally.mjs",
-    "survey:round2-export": "node scripts/survey-round2-export.mjs"
+    "survey:round2-export": "node scripts/survey-round2-export.mjs",
+    "sync:brand-web:plate": "node scripts/sync-brand-web-assets.mjs --from-plate"
   },
   "dependencies": {
     "next": "16.3.4",

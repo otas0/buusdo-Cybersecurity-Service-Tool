@@ -29,6 +29,14 @@ const MUTED = "#8d897f";
 const label = "buusdo Cybersecurity Service Tool";
 /** Regenerate wordmark/mark from path SVGs instead of live website goldens. */
 const forcePaths = process.argv.includes("--force-paths");
+/** Soft-matte extract from designer CST lockup / light plates (default when lockup exists). */
+const designerLockupPath = path.join(
+  sourceDir,
+  "designer/buusdo-cst-full-lockup.png",
+);
+const fromPlate =
+  process.argv.includes("--from-plate") ||
+  (fs.existsSync(designerLockupPath) && !process.argv.includes("--keep-live"));
 
 /**
  * Wordmark u-card on light plates is charcoal #545454 — never Halt orange, never invert to cream.
@@ -50,45 +58,19 @@ function parseHex(hex) {
 const MUTED_RGB = parseHex(MUTED);
 const TEXT_RGB = parseHex(TEXT);
 
-async function toDarkTransparent(pngBuf) {
-  const { data, info } = await sharp(pngBuf)
-    .ensureAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  const { width: w, height: h, channels: c } = info;
-  const out = Buffer.alloc(w * h * 4);
-  for (let i = 0, j = 0; i < data.length; i += c, j += 4) {
-    const r = data[i];
-    const g = data[i + 1];
-    const b = data[i + 2];
-    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-    if (lum >= 235) {
-      out[j] = out[j + 1] = out[j + 2] = out[j + 3] = 0;
-      continue;
-    }
-    // Charcoal u-card → instrument MUTED on dark field (do not cream-invert).
-    if (isCharcoalUCard(r, g, b)) {
-      out[j] = MUTED_RGB[0];
-      out[j + 1] = MUTED_RGB[1];
-      out[j + 2] = MUTED_RGB[2];
-      out[j + 3] = 255;
-      continue;
-    }
-    // Black ink → cream text (invert onto instrument TEXT).
-    const ir = 255 - r;
-    const ig = 255 - g;
-    const ib = 255 - b;
-    out[j] = Math.round((ir / 255) * TEXT_RGB[0]);
-    out[j + 1] = Math.round((ig / 255) * TEXT_RGB[1]);
-    out[j + 2] = Math.round((ib / 255) * TEXT_RGB[2]);
-    let a = Math.round(((255 - lum) / 255) * 255);
-    if (a < 18) a = 0;
-    else if (a > 240) a = 255;
-    out[j + 3] = a;
-  }
-  return sharp(out, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
+function clampByte(n) {
+  return n < 0 ? 0 : n > 255 ? 255 : n | 0;
 }
 
+function pixelLum(r, g, b) {
+  return 0.299 * r + 0.587 * g + 0.114 * b;
+}
+
+/**
+ * Soft white-matte extract (micrometer-smooth AA).
+ * Charcoal u-card is detected as solid ink first — never treat #545454 as
+ * “black at partial alpha” (that collapses the card to black).
+ */
 async function toLightTransparent(pngBuf) {
   const { data, info } = await sharp(pngBuf)
     .ensureAlpha()
@@ -100,18 +82,97 @@ async function toLightTransparent(pngBuf) {
     const r = data[i];
     const g = data[i + 1];
     const b = data[i + 2];
-    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-    // Drop paper only. Keep ink (including charcoal u-card #545454) fully opaque —
-    // do not scale alpha by luminance (that washed the u-card to a lighter gray).
-    // Hard cut paper — soft fringes caused rough logo edges on dark/light plates.
-    if (lum >= 242) {
+    const L = pixelLum(r, g, b);
+    if (L >= 250 || Math.min(r, g, b) >= 248) {
       out[j] = out[j + 1] = out[j + 2] = out[j + 3] = 0;
       continue;
     }
-    out[j] = r;
-    out[j + 1] = g;
-    out[j + 2] = b;
-    out[j + 3] = 255;
+    if (isCharcoalUCard(r, g, b) && Math.min(r, g, b) >= 70) {
+      out[j] = 0x54;
+      out[j + 1] = 0x54;
+      out[j + 2] = 0x54;
+      out[j + 3] = 255;
+      continue;
+    }
+    if (Math.max(r, g, b) <= 18) {
+      out[j] = out[j + 1] = out[j + 2] = 0;
+      out[j + 3] = 255;
+      continue;
+    }
+    const paper = Math.min(r, g, b);
+    let a = 255 - paper;
+    if (a < 6) {
+      out[j] = out[j + 1] = out[j + 2] = out[j + 3] = 0;
+      continue;
+    }
+    const af = a / 255;
+    const ir = clampByte(Math.round((r - 255 * (1 - af)) / af));
+    const ig = clampByte(Math.round((g - 255 * (1 - af)) / af));
+    const ib = clampByte(Math.round((b - 255 * (1 - af)) / af));
+    if (isCharcoalUCard(ir, ig, ib) || isCharcoalUCard(r, g, b)) {
+      out[j] = 0x54;
+      out[j + 1] = 0x54;
+      out[j + 2] = 0x54;
+      out[j + 3] = a;
+    } else {
+      out[j] = out[j + 1] = out[j + 2] = 0;
+      out[j + 3] = a;
+    }
+  }
+  return sharp(out, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
+}
+
+async function toDarkTransparent(pngBuf) {
+  const { data, info } = await sharp(pngBuf)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const { width: w, height: h, channels: c } = info;
+  const out = Buffer.alloc(w * h * 4);
+  for (let i = 0, j = 0; i < data.length; i += c, j += 4) {
+    const r = data[i];
+    const g = data[i + 1];
+    const b = data[i + 2];
+    const L = pixelLum(r, g, b);
+    if (L >= 250 || Math.min(r, g, b) >= 248) {
+      out[j] = out[j + 1] = out[j + 2] = out[j + 3] = 0;
+      continue;
+    }
+    if (isCharcoalUCard(r, g, b) && Math.min(r, g, b) >= 70) {
+      out[j] = MUTED_RGB[0];
+      out[j + 1] = MUTED_RGB[1];
+      out[j + 2] = MUTED_RGB[2];
+      out[j + 3] = 255;
+      continue;
+    }
+    if (Math.max(r, g, b) <= 18) {
+      out[j] = TEXT_RGB[0];
+      out[j + 1] = TEXT_RGB[1];
+      out[j + 2] = TEXT_RGB[2];
+      out[j + 3] = 255;
+      continue;
+    }
+    const paper = Math.min(r, g, b);
+    let a = 255 - paper;
+    if (a < 6) {
+      out[j] = out[j + 1] = out[j + 2] = out[j + 3] = 0;
+      continue;
+    }
+    const af = a / 255;
+    const ir = clampByte(Math.round((r - 255 * (1 - af)) / af));
+    const ig = clampByte(Math.round((g - 255 * (1 - af)) / af));
+    const ib = clampByte(Math.round((b - 255 * (1 - af)) / af));
+    if (isCharcoalUCard(ir, ig, ib) || isCharcoalUCard(r, g, b)) {
+      out[j] = MUTED_RGB[0];
+      out[j + 1] = MUTED_RGB[1];
+      out[j + 2] = MUTED_RGB[2];
+      out[j + 3] = a;
+    } else {
+      out[j] = TEXT_RGB[0];
+      out[j + 1] = TEXT_RGB[1];
+      out[j + 2] = TEXT_RGB[2];
+      out[j + 3] = a;
+    }
   }
   return sharp(out, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
 }
@@ -346,6 +407,7 @@ let wordDarkSvg;
 let wordLightSvg;
 const keepLive =
   !forcePaths &&
+  !fromPlate &&
   fs.existsSync(liveWordLight) &&
   fs.existsSync(liveWordDark) &&
   isLiveWebsiteWordmark(fs.readFileSync(liveWordLight, "utf8")) &&
@@ -366,6 +428,30 @@ if (keepLive) {
   console.info(
     "[sync:brand-web] Using live website Full path export wordmarks from shared/brand/source/live/ (pass --force-paths to regenerate).",
   );
+} else if (fromPlate || !fs.existsSync(designerPath)) {
+  if (fs.existsSync(designerLockupPath)) {
+    console.info(
+      "[sync:brand-web] Designer CST lockup → light plates:",
+      path.relative(root, designerLockupPath),
+    );
+  }
+  const wordSrc = fs.readFileSync(path.join(sourceDir, "buusdo-wordmark-light-plate.png"));
+  console.info(
+    "[sync:brand-web] Soft-matte extract from light plate:",
+    path.relative(root, path.join(sourceDir, "buusdo-wordmark-light-plate.png")),
+  );
+  const meta = await sharp(wordSrc).metadata();
+  const hi = await sharp(wordSrc)
+    .resize((meta.width || WORDMARK_W) * WORDMARK_SCALE, (meta.height || WORDMARK_H) * WORDMARK_SCALE, {
+      kernel: sharp.kernel.lanczos3,
+    })
+    .png()
+    .toBuffer();
+  wordDark = await toDarkTransparent(hi);
+  wordLight = await toLightTransparent(hi);
+  const wordMeta = await sharp(wordDark).metadata();
+  wordDarkSvg = svgWrap(wordDark, wordMeta.width, wordMeta.height);
+  wordLightSvg = svgWrap(wordLight, wordMeta.width, wordMeta.height);
 } else if (fs.existsSync(designerPath)) {
   // Prefer path SVG (frozen charcoal #545454 u-card) — true vectors + 3× PNG.
   const pathSvg = fs.readFileSync(designerPath, "utf8");
@@ -395,12 +481,18 @@ if (keepLive) {
   wordDarkSvg = svgWrap(wordDark, wordMeta.width, wordMeta.height);
   wordLightSvg = svgWrap(wordLight, wordMeta.width, wordMeta.height);
 }
-/** Full lockup logo: prefer the same clean path vectors as the wordmark (no PNG-in-SVG). */
+/** Full lockup logo — same CST plate as wordmark when fromPlate (tagline + wordmark). */
 let logoDark;
 let logoLight;
 let logoDarkSvg;
 let logoLightSvg;
-if (wordDarkSvg && !/<image[\s>]/i.test(wordDarkSvg)) {
+if (fromPlate) {
+  logoDark = wordDark;
+  logoLight = wordLight;
+  logoDarkSvg = wordDarkSvg;
+  logoLightSvg = wordLightSvg;
+  console.info("[sync:brand-web] Logo = CST lockup (same soft-matte as wordmark)");
+} else if (wordDarkSvg && !/<image[\s>]/i.test(wordDarkSvg)) {
   logoDark = wordDark;
   logoLight = wordLight;
   logoDarkSvg = wordDarkSvg;
@@ -410,8 +502,17 @@ if (wordDarkSvg && !/<image[\s>]/i.test(wordDarkSvg)) {
   const logoSrc = fs.readFileSync(
     path.join(sourceDir, "buusdo-logo-light-plate.png"),
   );
-  logoDark = await toDarkTransparent(logoSrc);
-  logoLight = await toLightTransparent(logoSrc);
+  const logoMeta0 = await sharp(logoSrc).metadata();
+  const logoHi = await sharp(logoSrc)
+    .resize(
+      (logoMeta0.width || WORDMARK_W) * WORDMARK_SCALE,
+      (logoMeta0.height || WORDMARK_H) * WORDMARK_SCALE,
+      { kernel: sharp.kernel.lanczos3 },
+    )
+    .png()
+    .toBuffer();
+  logoDark = await toDarkTransparent(logoHi);
+  logoLight = await toLightTransparent(logoHi);
   const logoMeta = await sharp(logoDark).metadata();
   logoDarkSvg = svgWrap(logoDark, logoMeta.width, logoMeta.height);
   logoLightSvg = svgWrap(logoLight, logoMeta.width, logoMeta.height);
@@ -434,6 +535,16 @@ for (const rel of targets) {
   // Drop geometric fake wordmark if present
   const fake = path.join(dir, "buusdo-wordmark-vector.svg");
   if (fs.existsSync(fake)) fs.unlinkSync(fake);
+}
+
+// Mirror CST lockup into live goldens so later syncs stay on this art.
+if (fromPlate) {
+  fs.mkdirSync(liveDir, { recursive: true });
+  fs.writeFileSync(path.join(liveDir, "buusdo-wordmark.png"), wordDark);
+  fs.writeFileSync(path.join(liveDir, "buusdo-wordmark.svg"), wordDarkSvg);
+  fs.writeFileSync(path.join(liveDir, "buusdo-wordmark-on-light.png"), wordLight);
+  fs.writeFileSync(path.join(liveDir, "buusdo-wordmark-on-light.svg"), wordLightSvg);
+  console.info("[sync:brand-web] Updated shared/brand/source/live/ from CST lockup");
 }
 
 // Favicons

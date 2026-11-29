@@ -19,7 +19,8 @@ Source: `survey-pages/` (form) + `survey-ingest/` (KV store).
 ## Favicon / brand sync
 
 - `npm run sync:brand-web` copies `public/favicon.svg` and wordmarks into `survey-pages/assets/`.
-- After a favicon change, bump the query on the icon link in `survey-pages/index.html` (e.g. `?v=r2-3` → `?v=r2-4`) so GitHub Pages clients drop the cached icon.
+- Designer lockup plate: soft white-matte extract (keeps AA fringe) via `npm run sync:brand-web:plate` from `shared/brand/source/buusdo-wordmark-light-plate.png`.
+- After a favicon or wordmark change, bump the query on the asset URL in `survey-pages/index.html` (`?v=…`) so GitHub Pages clients drop the cache.
 - Do **not** invent a third mark — only the official Halt favicon + wordmark.
 
 ## What it asks
