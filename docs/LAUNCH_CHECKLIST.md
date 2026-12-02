@@ -36,6 +36,7 @@ Recorded via `npm run production:origin` → README + `shared/production-site.js
 
 | When (UTC) | Runner | Result | Notes |
 |------------|--------|--------|-------|
+| 2026-12-02 | github-actions/46949983336 | **OK** | `https://buusdocst.mtsu.workers.dev` — health+check · softDownloadWarn=0 · notarized=missing · smoke:privacy-china=2026-12-02T19:17Z · https://github.com/otas0/buusdo-Cybersecurity-Service-Tool/actions/runs/46949983336 |
 | 2026-12-01 | github-actions/46772979431 | **OK** | `https://buusdocst.mtsu.workers.dev` — health+check · softDownloadWarn=0 · notarized=missing · smoke:privacy-china=2026-12-01T23:47Z · https://github.com/otas0/buusdo-Cybersecurity-Service-Tool/actions/runs/46772979431 |
 | 2026-12-01 | github-actions/46580949509 | **OK** | `https://buusdocst.mtsu.workers.dev` — health+check · softDownloadWarn=0 · notarized=missing · smoke:privacy-china=2026-12-01T05:10Z · https://github.com/otas0/buusdo-Cybersecurity-Service-Tool/actions/runs/46580949509 |
 | 2026-11-30 | github-actions/46442246941 | **OK** | `https://buusdocst.mtsu.workers.dev` — health+check · softDownloadWarn=0 · notarized=missing · smoke:privacy-china=2026-11-30T14:44Z · https://github.com/otas0/buusdo-Cybersecurity-Service-Tool/actions/runs/46442246941 |
@@ -75,7 +76,6 @@ Recorded via `npm run production:origin` → README + `shared/production-site.js
 | 2026-11-19 | github-actions/44623690455 | **OK** | `https://buusdocst.mtsu.workers.dev` — health+check · softDownloadWarn=0 · notarized=missing · https://github.com/otas0/buusdo-Cybersecurity-Service-Tool/actions/runs/44623690455 |
 | 2026-11-19 | github-actions/44537954886 | **OK** | `https://buusdocst.mtsu.workers.dev` — health+check · softDownloadWarn=0 · notarized=missing · https://github.com/otas0/buusdo-Cybersecurity-Service-Tool/actions/runs/44537954886 |
 | 2026-11-19 | github-actions/44458743715 | **OK** | `https://buusdocst.mtsu.workers.dev` — health+check · softDownloadWarn=0 · notarized=missing · https://github.com/otas0/buusdo-Cybersecurity-Service-Tool/actions/runs/44458743715 |
-| 2026-11-18 | github-actions/44421972515 | **OK** | `https://buusdocst.mtsu.workers.dev` — health+check · softDownloadWarn=0 · notarized=missing · https://github.com/otas0/buusdo-Cybersecurity-Service-Tool/actions/runs/44421972515 |
 
 
 ## C. Monitoring
