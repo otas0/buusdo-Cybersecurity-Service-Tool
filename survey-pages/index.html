@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>问卷访问检查 · buusdo</title>
+    <title>Survey access check · buusdo</title>
     <style>
       :root { color-scheme: light dark; font: 16px/1.6 system-ui, sans-serif; }
       body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #111; color: #f7f5f0; }
@@ -17,12 +17,12 @@
   </head>
   <body>
     <main>
-      <h1>正在检查问卷访问情况</h1>
-      <p id="status" role="status" aria-live="polite">正在连接问卷服务…</p>
+      <h1>Survey access check <span lang="pt-PT">Verificação de acesso ao inquérito</span></h1>
+      <p id="status" role="status" aria-live="polite">Checking the survey service… <span lang="pt-PT">A verificar o serviço do inquérito…</span></p>
       <section id="fallback" hidden>
-        <p>无法连接问卷服务。请使用 VPS 或 VPN 后重新打开此页面。</p>
-        <p lang="en">The survey service is unreachable. Please use a VPS or VPN, then reload this page.</p>
-        <p><a href="https://buusdo-survey-round2.mtsu.workers.dev/">重试打开 Cloudflare 问卷 / Retry survey</a></p>
+        <p>The survey service could not be reached. Please use a VPS or VPN, then reload this page.</p>
+        <p lang="pt-PT">Não foi possível aceder ao serviço do inquérito. Utilize um VPS ou uma VPN e volte a carregar esta página.</p>
+        <p><a href="https://buusdo-survey-round2.mtsu.workers.dev/">Open the survey / <span lang="pt-PT">Abrir o inquérito</span></a></p>
       </section>
     </main>
     <script>
@@ -47,7 +47,7 @@
             await Promise.race([Promise.all([imageReady, healthReady]), timeout(8000)]);
             location.replace(survey);
           } catch (_) {
-            status.textContent = "当前网络无法连接 Cloudflare 问卷服务。";
+            status.innerHTML = 'Cloudflare survey service is unavailable on this network. <span lang="pt-PT">O serviço Cloudflare do inquérito não está disponível nesta rede.</span>';
             fallback.hidden = false;
           }
         }
