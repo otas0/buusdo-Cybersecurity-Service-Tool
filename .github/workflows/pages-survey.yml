@@ -35,11 +35,16 @@ jobs:
             exit 1
           fi
           test -f survey-pages/index.html
-          if rg -n '<form|survey.js|survey-round2|data-testid="survey-' survey-pages/index.html; then
+          if rg -n '<form|survey\.js|data-testid="survey-' survey-pages/index.html; then
             echo "::error::GitHub Pages fallback must not contain the survey"
             exit 1
           fi
           test ! -e survey-pages/survey.js
+          test ! -e survey-pages/config.mjs
+          test ! -e survey-pages/copy.mjs
+          test ! -e survey-pages/survey-model.mjs
+          test ! -e survey-pages/styles.css
+          test ! -e survey-pages/assets
           touch survey-pages/.nojekyll
 
       - name: Publish survey-pages to gh-pages
