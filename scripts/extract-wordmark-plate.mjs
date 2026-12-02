@@ -12,12 +12,12 @@
  * Writes:
  *   - cropped light plates under shared/brand/source/
  *   - wordmark / logo PNG+SVG under public/brand, shared/brand, china-pages,
- *     desktop-app/public/brand, survey-pages/assets
+ *     desktop-app/public/brand, survey-cloudflare/site/assets
  *
  * Does **not** touch favicon / mark / tray icons (black + Halt orange stay on
  * sync:brand-web mark path only).
  *
- * After running, bump survey-pages/index.html wordmark ?v= (see docs/SURVEY_ROUND2.md).
+ * After running, bump survey-cloudflare/site/index.html wordmark ?v= (see docs/SURVEY_ROUND2.md).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -225,7 +225,7 @@ fs.writeFileSync(path.join(sourceDir, "buusdo-wordmark-light-plate.png"), plate1
 fs.writeFileSync(path.join(sourceDir, "buusdo-logo-light-plate.png"), logoPlate);
 
 const targets = [
-  "survey-pages/assets",
+  "survey-cloudflare/site/assets",
   "public/brand",
   "shared/brand",
   "china-pages/assets",
@@ -239,7 +239,7 @@ for (const t of targets) {
   fs.writeFileSync(path.join(dir, "buusdo-wordmark-on-light.svg"), lightSvg);
   fs.writeFileSync(path.join(dir, "buusdo-wordmark.png"), darkPng);
   fs.writeFileSync(path.join(dir, "buusdo-wordmark-on-light.png"), lightPng);
-  if (t !== "survey-pages/assets") {
+  if (t !== "survey-cloudflare/site/assets") {
     fs.writeFileSync(path.join(dir, "buusdo-logo.svg"), darkSvg);
     fs.writeFileSync(path.join(dir, "buusdo-logo-on-light.svg"), lightSvg);
     fs.writeFileSync(path.join(dir, "buusdo-logo.png"), darkPng);
@@ -253,7 +253,7 @@ console.info(
   `[extract:wordmark-plate] wrote light ${lightMeta.width}×${lightMeta.height}, dark ${darkMeta.width}×${darkMeta.height}`,
 );
 console.info(
-  "[extract:wordmark-plate] favicon/mark/tray untouched — bump survey wordmark ?v= in survey-pages/index.html",
+  "[extract:wordmark-plate] favicon/mark/tray untouched — bump survey wordmark ?v= in survey-cloudflare/site/index.html",
 );
 console.info(
   "[extract:wordmark-plate] exhibit/ + public/og.png not updated (deferred — see docs/SURVEY_ROUND2.md)",

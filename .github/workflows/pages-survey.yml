@@ -1,5 +1,4 @@
-# Publish survey-pages/ to this repo's GitHub Pages (gh-pages).
-# China notice stays on otas0/buusdocst. This survey must not be copied there.
+# Publish only a network-check and fallback notice to GitHub Pages.
 name: Pages Survey Round 2
 
 on:
@@ -7,9 +6,6 @@ on:
     branches: [main]
     paths:
       - "survey-pages/**"
-      - "shared/tokens.css"
-      - "public/brand/buusdo-wordmark.svg"
-      - "public/favicon.svg"
       - ".github/workflows/pages-survey.yml"
   workflow_dispatch:
 
@@ -26,19 +22,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Refresh instrument tokens and wordmark
-        run: |
-          set -euo pipefail
-          mkdir -p survey-pages/assets
-          cp shared/tokens.css survey-pages/assets/tokens.css
-          cp public/brand/buusdo-wordmark.svg survey-pages/assets/buusdo-wordmark.svg
-          cp public/brand/buusdo-wordmark-on-light.svg survey-pages/assets/buusdo-wordmark-on-light.svg
-          # Survey tab icon = Halt mark (orange), not the gray idle mark.
-          cp public/brand/buusdo-mark-halt.svg survey-pages/assets/favicon-source.svg
-          # Prefer the committed survey favicon (dark second face for tab contrast).
-          test -f survey-pages/assets/favicon.svg
-          touch survey-pages/.nojekyll
-
       - name: Keep the survey off the China notice tree
         run: |
           set -euo pipefail
@@ -52,7 +35,12 @@ jobs:
             exit 1
           fi
           test -f survey-pages/index.html
-          test -f survey-pages/survey.js
+          if rg -n '<form|survey.js|survey-round2|data-testid="survey-' survey-pages/index.html; then
+            echo "::error::GitHub Pages fallback must not contain the survey"
+            exit 1
+          fi
+          test ! -e survey-pages/survey.js
+          touch survey-pages/.nojekyll
 
       - name: Publish survey-pages to gh-pages
         uses: peaceiris/actions-gh-pages@v4

@@ -6,6 +6,8 @@
  *
  *   SURVEY_EXPORT_KEY=… npm run survey:round2-export
  *   npm run survey:round2-export -- ./survey-round2.csv
+ *
+ * Configure the same SURVEY_EXPORT_KEY in the Worker secret and local .env.local.
  */
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";

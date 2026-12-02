@@ -5,7 +5,7 @@
 **Product site (same brand / favicon):** https://buusdocst.mtsu.workers.dev
 
 **Ingest Worker:** https://buusdocst-survey-r2.mtsu.workers.dev  
-Source: `survey-pages/` (form) + `survey-ingest/` (KV store).
+Source: `survey-cloudflare/site/` (form) + `survey-ingest/` (KV store). GitHub Pages (`survey-pages/`) is only a connectivity check and VPN/VPS fallback notice; it does not host the questionnaire.
 
 ## Form shape (mirrors Round-1 paper)
 
@@ -42,13 +42,13 @@ Source: `survey-pages/` (form) + `survey-ingest/` (KV store).
 
 ### Survey Pages cache bump table
 
-Bump the query on wordmark / favicon URLs in `survey-pages/index.html` after asset changes:
+Bump the query on wordmark URLs in `survey-cloudflare/site/index.html` after asset changes. The survey intentionally has no favicon.
 
 | `?v=` | When |
 |-------|------|
 | `plate1` | Soft-matte designer wordmark first ship (light/dark) |
 | `r2-4` | Favicon aligned to `public/favicon.svg` |
-| *(next)* | Bump on each favicon or wordmark change before gh-pages publish |
+| *(current)* | Survey favicon removed; the questionnaire is served only by Cloudflare Worker |
 
 ## What it asks
 
@@ -92,7 +92,8 @@ Do **not** change product Halt next-steps, home CTAs, or Halt strings until Roun
 
 ## Deploy
 
-- Form: push `survey-pages/**` to `main` (workflow `Pages Survey Round 2`) or publish `gh-pages` from `survey-pages/`.
+- Form: push `survey-cloudflare/**` to `main` (workflow `Deploy Survey to Cloudflare Workers`).
+- GitHub Pages: push `survey-pages/**` to `main`; it checks the Worker page and submit health endpoint, redirects when both respond, and otherwise displays a VPN/VPS access notice.
 - Ingest: `npx wrangler deploy --config survey-ingest/wrangler.jsonc`
 
 Do **not** link this form from China notice (`china-pages/` / `otas0/buusdocst`) or product `PrivacyPanel`.

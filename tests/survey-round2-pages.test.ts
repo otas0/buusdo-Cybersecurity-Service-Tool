@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
-import { COPY } from "../survey-pages/copy.mjs";
+import { COPY } from "../survey-cloudflare/site/copy.mjs";
 import {
   ACH_IDS,
   buildRecord,
@@ -11,7 +11,7 @@ import {
   sawWarning,
   tally,
   toCsv
-} from "../survey-pages/survey-model.mjs";
+} from "../survey-cloudflare/survey-model.mjs";
 
 const root = process.cwd();
 
@@ -44,7 +44,7 @@ test("Round-2 copy checks Round-1 Halt goals and steers next build", () => {
 });
 
 test("Round-2 page has Part fields for trust / pain / next build", () => {
-  const html = readFileSync(join(root, "survey-pages/index.html"), "utf8");
+  const html = readFileSync(join(root, "survey-cloudflare/site/index.html"), "utf8");
   assert.match(html, /data-testid="survey-round2"/);
   assert.match(html, /data-testid="survey-part1"/);
   assert.match(html, /data-testid="survey-part2"/);
@@ -54,8 +54,8 @@ test("Round-2 page has Part fields for trust / pain / next build", () => {
   assert.match(html, /data-testid="survey-next"/);
   assert.match(html, /data-testid="survey-improve"/);
   assert.match(html, /buusdocst\.mtsu\.workers\.dev/);
-  assert.doesNotMatch(html, /type="email"|name="email"/i);
-  const js = readFileSync(join(root, "survey-pages/survey.js"), "utf8");
+  assert.doesNotMatch(html, /type="email"|name="email"|rel="icon"/i);
+  const js = readFileSync(join(root, "survey-cloudflare/site/survey.js"), "utf8");
   assert.match(js, /trust_help/);
   assert.match(js, /top_pain/);
   assert.match(js, /next_build/);
@@ -75,6 +75,16 @@ test("China notice and privacy stay free of the Round-2 survey", () => {
   const workflow = readFileSync(join(root, ".github/workflows/pages-survey.yml"), "utf8");
   assert.match(workflow, /publish_dir: \.\/survey-pages/);
   assert.match(workflow, /publish_branch: gh-pages/);
+});
+
+test("GitHub Pages is only a connectivity fallback and has no favicon", () => {
+  const html = readFileSync(join(root, "survey-pages/index.html"), "utf8");
+  assert.doesNotMatch(html, /<form|survey\.js|data-testid="survey-/i);
+  assert.doesNotMatch(html, /rel="icon"/i);
+  assert.match(html, /location\.replace\(survey\)/);
+  assert.match(html, /VPS/);
+  assert.match(html, /VPN/);
+  assert.match(html, /buusdo-survey-round2\.mtsu\.workers\.dev/);
 });
 
 test("No warning skips Round-1 items; improve stays optional", () => {

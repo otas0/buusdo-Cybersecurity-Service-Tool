@@ -8,7 +8,7 @@
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { parseCsv, tally } from "../survey-pages/survey-model.mjs";
+import { parseCsv, tally } from "../survey-cloudflare/survey-model.mjs";
 
 const file = process.argv[2];
 if (!file) {

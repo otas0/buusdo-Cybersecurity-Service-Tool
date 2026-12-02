@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="index,follow" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      name="description"
+      content="Round 2 community survey for people already using buusdo Cybersecurity Service Tool. Anonymous."
+    />
+    <title>Round 2 survey · buusdo Cybersecurity Service Tool</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("buusdocst-survey-r2-theme");
+          if (t === "light" || t === "dark") {
+            document.documentElement.dataset.theme = t;
+            document.documentElement.style.colorScheme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="shell" data-testid="survey-round2">
+      <header class="top">
+        <a
+          class="brand-link"
+          href="https://buusdocst.mtsu.workers.dev"
+          data-testid="survey-product-link"
+          rel="noopener noreferrer"
+        >
+          <img
+            class="brand-logo"
+            data-brand-wordmark="1"
+            data-src-dark="./assets/buusdo-wordmark.svg?v=cst20261129h"
+            data-src-light="./assets/buusdo-wordmark-on-light.svg?v=cst20261129h"
+            src="./assets/buusdo-wordmark.svg?v=cst20261129h"
+            width="168"
+            height="57"
+            alt="buusdo Cybersecurity Service Tool"
+          />
+        </a>
+        <div class="top-end">
+          <p class="lang-switch" data-testid="survey-lang" role="group" aria-label="Language">
+            <button type="button" data-lang="zh">中文</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" data-lang="en">EN</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" data-lang="pt-PT">pt</button>
+          </p>
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            data-testid="survey-theme"
+            aria-pressed="false"
+          ></button>
+        </div>
+      </header>
+
+      <p class="kicker" data-i="kicker" data-testid="survey-kicker"></p>
+      <h1 class="title" data-i="title" data-testid="survey-title"></h1>
+      <p class="lede" data-i="lede" data-testid="survey-lede"></p>
+      <p class="privacy" data-i="privacy" data-testid="survey-privacy"></p>
+
+      <form id="survey-form" novalidate>
+        <section class="part" data-testid="survey-part1">
+          <h2 class="part-title" data-i="part1"></h2>
+
+          <fieldset data-testid="survey-role">
+            <legend>
+              <span data-i="roleLegend"></span>
+              <span class="tick-hint" data-i="tickOne"></span>
+            </legend>
+            <div class="choices" id="role-choices"></div>
+          </fieldset>
+
+          <fieldset data-testid="survey-surface">
+            <legend>
+              <span data-i="surfaceLegend"></span>
+              <span class="tick-hint" data-i="tickOne"></span>
+            </legend>
+            <div class="choices" id="surface-choices"></div>
+          </fieldset>
+        </section>
+
+        <section class="part" data-testid="survey-part2">
+          <h2 class="part-title" data-i="part2"></h2>
+
+          <fieldset data-testid="survey-sites">
+            <legend>
+              <span data-i="sitesLegend"></span>
+              <span class="tick-hint" data-i="tickOne"></span>
+            </legend>
+            <div class="choices" id="sites-choices"></div>
+          </fieldset>
+
+          <fieldset data-testid="survey-warning">
+            <legend>
+              <span data-i="warningLegend"></span>
+              <span class="tick-hint" data-i="tickOne"></span>
+            </legend>
+            <div class="choices" id="warning-choices"></div>
+          </fieldset>
+
+          <div id="ach-block" data-testid="survey-achievements" hidden>
+            <p class="ach-intro" data-i="achIntro"></p>
+            <div id="ach-rows"></div>
+          </div>
+
+          <fieldset id="after-block" data-testid="survey-after" hidden>
+            <legend>
+              <span data-i="afterLegend"></span>
+              <span class="tick-hint" data-i="tickOne"></span>
+            </legend>
+            <div class="choices" id="after-choices"></div>
+          </fieldset>
+
+          <fieldset data-testid="survey-find">
+            <legend>
+              <span data-i="findLegend"></span>
+              <span class="tick-hint" data-i="tickOne"></span>
+            </legend>
+            <div class="choices" id="find-choices"></div>
+          </fieldset>
+        </section>
+
+        <section class="part" data-testid="survey-part3">
+          <h2 class="part-title" data-i="part3"></h2>
+
+          <fieldset data-testid="survey-trust">
+            <legend>
+              <span data-i="trustLegend"></span>
+              <span class="tick-hint" data-i="tickOne"></span>
+            </legend>
+            <div class="choices" id="trust-choices"></div>
+          </fieldset>
+
+          <fieldset data-testid="survey-pain">
+            <legend>
+              <span data-i="painLegend"></span>
+              <span class="tick-hint" data-i="tickOne"></span>
+            </legend>
+            <div class="choices" id="pain-choices"></div>
+          </fieldset>
+
+          <fieldset data-testid="survey-next">
+            <legend>
+              <span data-i="nextLegend"></span>
+              <span class="tick-hint" data-i="tickOne"></span>
+            </legend>
+            <div class="choices" id="next-choices"></div>
+          </fieldset>
+
+          <fieldset data-testid="survey-useful">
+            <legend>
+              <span data-i="usefulLegend"></span>
+              <span class="tick-hint" data-i="tickOne"></span>
+            </legend>
+            <div class="choices" id="useful-choices"></div>
+          </fieldset>
+
+          <label class="improve" for="improve" data-testid="survey-improve">
+            <span class="improve-label" data-i="improveLabel"></span>
+            <span class="optional" data-i="improveOptional"></span>
+            <textarea id="improve" name="improve" maxlength="800" rows="5"></textarea>
+          </label>
+        </section>
+
+        <p class="form-error" id="form-error" hidden></p>
+        <div class="actions">
+          <button class="primary-button" type="submit" data-i="submit" data-testid="survey-submit"></button>
+        </div>
+      </form>
+
+      <section id="thanks" data-testid="survey-thanks" hidden>
+        <h2 data-i="thanksTitle"></h2>
+        <p data-i="thanksBody"></p>
+        <p class="thanks-cta" data-testid="survey-thanks-cta">
+          <span data-i="productCta"></span>
+          <a
+            href="https://buusdocst.mtsu.workers.dev"
+            rel="noopener noreferrer"
+            data-testid="survey-thanks-product-url"
+            >https://buusdocst.mtsu.workers.dev</a
+          >
+        </p>
+        <div class="actions">
+          <button class="ghost-button" type="button" id="again" data-testid="survey-again"></button>
+        </div>
+      </section>
+
+      <footer class="foot" data-testid="survey-foot">
+        <p>
+          <span data-i="productCta"></span>
+          <a
+            href="https://buusdocst.mtsu.workers.dev"
+            rel="noopener noreferrer"
+            data-testid="survey-product-url"
+            >https://buusdocst.mtsu.workers.dev</a
+          >
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="./survey.js"></script>
+  </body>
+</html>

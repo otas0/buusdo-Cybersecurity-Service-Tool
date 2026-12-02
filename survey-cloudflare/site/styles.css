@@ -1,0 +1,433 @@
+@import "./assets/tokens.css";
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 22px 64px;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-link {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.brand-logo {
+  display: block;
+  width: min(168px, 46vw);
+  height: auto;
+  max-height: 48px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.top-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.lang-switch button,
+.theme-toggle {
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  color: var(--muted);
+  cursor: pointer;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.lang-switch button[aria-current="true"],
+.theme-toggle[aria-pressed="true"] {
+  color: var(--text);
+}
+
+.theme-toggle:hover,
+.lang-switch button:hover {
+  color: var(--halt);
+}
+
+.kicker {
+  margin: 22px 0 8px;
+  color: var(--halt);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0 0 12px;
+  font-size: 26px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.lede,
+.privacy {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.privacy {
+  padding-bottom: 8px;
+}
+
+.part {
+  margin-top: 28px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.part-title {
+  margin: 0 0 14px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+fieldset {
+  margin: 18px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+fieldset.question-miss,
+.ach-row.question-miss {
+  outline: 1px solid var(--halt);
+  outline-offset: 6px;
+}
+
+legend,
+.improve-label,
+.ach-intro {
+  display: block;
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ach-row > p {
+  font-weight: 700;
+}
+
+.tick-hint {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.choices label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 4px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.choices label:hover {
+  color: var(--text);
+}
+
+/* Paper-form tick box (Round-1 style), one language at a time */
+.choices .tick {
+  flex: 0 0 auto;
+  width: 1.1em;
+  height: 1.1em;
+  margin-top: 0.18em;
+  border: 2px solid var(--text);
+  background: var(--bg-elev);
+  border-radius: 0;
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
+  font-size: 12px;
+  color: transparent;
+}
+
+:root[data-theme="light"] .choices .tick {
+  border-color: #1a1916;
+  background: #fff;
+}
+
+.choices label:has(input:checked) .tick {
+  border-color: var(--halt);
+  color: var(--halt);
+  background: var(--bg);
+}
+
+:root[data-theme="light"] .choices label:has(input:checked) .tick {
+  background: #fff;
+}
+
+.choices label:has(input:checked) .tick::before {
+  content: "✓";
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.choices input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.choices label:focus-within .tick {
+  outline: 1px solid var(--halt);
+  outline-offset: 2px;
+}
+
+.choice-text {
+  flex: 1;
+  min-width: 0;
+}
+
+#ach-block {
+  margin-top: 20px;
+}
+
+.ach-intro {
+  color: var(--muted);
+}
+
+.ach-row {
+  display: grid;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.ach-row p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.ach-row .choices {
+  gap: 2px;
+}
+
+.ach-row .choices label {
+  padding: 4px;
+  font-size: 14px;
+}
+
+.improve {
+  display: grid;
+  gap: 6px;
+  margin-top: 22px;
+}
+
+.optional {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--bg-elev);
+  resize: vertical;
+  min-height: 7.5rem;
+}
+
+textarea:focus {
+  outline: 1px solid var(--halt);
+  outline-offset: 2px;
+}
+
+.form-error {
+  margin: 16px 0 0;
+  color: var(--halt);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.primary-button,
+.ghost-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  border-radius: 0;
+  padding: 0 18px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.primary-button {
+  border: 0;
+  background: var(--halt);
+  color: var(--bg);
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.primary-button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.ghost-button {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+}
+
+.ghost-button:hover {
+  border-color: var(--halt);
+  color: var(--halt);
+}
+
+#thanks h2 {
+  margin: 28px 0 10px;
+  font-size: 26px;
+  font-weight: 560;
+}
+
+.thanks-cta {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.thanks-cta a,
+.foot a {
+  color: var(--text);
+  word-break: break-all;
+}
+
+.thanks-cta a:hover,
+.foot a:hover {
+  color: var(--halt);
+}
+
+.foot {
+  margin-top: 36px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .shell {
+    padding: 18px 16px 48px;
+  }
+
+  .top {
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+  }
+
+  .brand-logo {
+    width: min(148px, 52vw);
+    max-height: 40px;
+  }
+
+  .title,
+  #thanks h2 {
+    font-size: 22px;
+  }
+
+  .part-title {
+    font-size: 16px;
+  }
+
+  legend,
+  .improve-label,
+  .ach-intro {
+    font-size: 14px;
+  }
+
+  .tick-hint {
+    display: block;
+    margin: 4px 0 0;
+    white-space: normal;
+  }
+
+  .ach-row p {
+    font-size: 13px;
+  }
+}

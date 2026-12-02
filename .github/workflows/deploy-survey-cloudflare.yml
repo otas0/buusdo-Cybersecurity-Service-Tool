@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "survey-pages/**"
+      - "survey-cloudflare/**"
       - "survey-ingest/**"
       - "survey-cloudflare/**"
       - ".github/workflows/deploy-survey-cloudflare.yml"

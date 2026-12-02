@@ -4,7 +4,7 @@
  * Simple rate limit: max N POSTs per IP per window (KV).
  */
 
-import { buildRecord, missingFields, toCsv } from "../survey-pages/survey-model.mjs";
+import { buildRecord, missingFields, toCsv } from "../survey-cloudflare/survey-model.mjs";
 
 const ALLOWED_ORIGINS = new Set([
   "https://otas0.github.io",

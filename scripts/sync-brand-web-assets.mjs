@@ -715,10 +715,9 @@ console.info(
   "[sync:brand-web] Exhibit booth assets under public/exhibit/ are not overwritten — re-copy logo SVGs there only if the showroom lockup should track brand.",
 );
 
-// Round-2 survey Pages (gh-pages) — keep favicon + wordmarks in lockstep with public/.
-const surveyAssets = path.join(root, "survey-pages/assets");
+// Round-2 Cloudflare survey assets — keep wordmarks in lockstep with public/.
+const surveyAssets = path.join(root, "survey-cloudflare/site/assets");
 if (fs.existsSync(surveyAssets)) {
-  fs.copyFileSync(path.join(root, "public/favicon.svg"), path.join(surveyAssets, "favicon.svg"));
   fs.copyFileSync(
     path.join(root, "public/brand/buusdo-wordmark.svg"),
     path.join(surveyAssets, "buusdo-wordmark.svg"),
@@ -728,7 +727,7 @@ if (fs.existsSync(surveyAssets)) {
     path.join(surveyAssets, "buusdo-wordmark-on-light.svg"),
   );
   console.info(
-    "[sync:brand-web] Also synced favicon + wordmarks → survey-pages/assets (bump ?v= in survey-pages/index.html after favicon change)",
+    "[sync:brand-web] Also synced wordmarks → survey-cloudflare/site/assets",
   );
 }
 
