@@ -217,11 +217,13 @@
         var note = document.getElementById("cloudflare-fallback");
         var controller = new AbortController();
         var timeout = setTimeout(function () { controller.abort(); }, 12000);
+        var apiAvailable = false;
 
         try {
           var apiResponse = await fetch(health, { cache: "no-store", signal: controller.signal });
           var apiStatus = await apiResponse.json();
           if (!apiResponse.ok || !apiStatus.ok) throw new Error("submit_service_unavailable");
+          apiAvailable = true;
 
           await new Promise(function (resolve, reject) {
             var image = new Image();
@@ -243,11 +245,17 @@
         } catch (error) {
           clearTimeout(timeout);
           var language = (navigator.language || "en").toLowerCase();
-          var message = language.startsWith("zh")
-            ? "当前网络无法连接 Cloudflare 问卷。请尝试 VPN，或通过 VPS 访问后再试。你也可以继续在此页面填写。"
-            : language.startsWith("pt")
-              ? "Não foi possível ligar ao inquérito na Cloudflare. Tente uma VPN ou aceda através de um VPS. Também pode continuar nesta página."
-              : "Cloudflare could not be reached. Try a VPN or access it through a VPS, or continue with this page.";
+          var message = apiAvailable
+            ? language.startsWith("zh")
+              ? "无法打开 Cloudflare 问卷页面。请尝试 VPN 或 VPS；当前页面仍可提交。"
+              : language.startsWith("pt")
+                ? "A página da Cloudflare não abriu. Tente uma VPN ou VPS; esta página ainda pode enviar respostas."
+                : "The Cloudflare page could not be opened. Try a VPN or VPS; this page can still submit responses."
+            : language.startsWith("zh")
+              ? "无法连接问卷提交服务。请尝试 VPN 或 VPS，然后重新加载页面。"
+              : language.startsWith("pt")
+                ? "Não foi possível ligar ao serviço de envio. Tente uma VPN ou VPS e recarregue a página."
+                : "The submit service could not be reached. Try a VPN or VPS, then reload this page.";
           var link = document.createElement("a");
           link.href = target;
           link.textContent = language.startsWith("zh") ? "重试 Cloudflare 问卷" : language.startsWith("pt") ? "Tentar novamente" : "Try Cloudflare again";
