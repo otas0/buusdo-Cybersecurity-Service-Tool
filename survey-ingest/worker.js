@@ -8,6 +8,7 @@ import { buildRecord, missingFields, toCsv } from "../survey-pages/survey-model.
 
 const ALLOWED_ORIGINS = new Set([
   "https://otas0.github.io",
+  "https://buusdo-survey-round2.mtsu.workers.dev",
   "http://127.0.0.1:8765",
   "http://localhost:8765"
 ]);

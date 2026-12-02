@@ -66,6 +66,7 @@
       <h1 class="title" data-i="title" data-testid="survey-title"></h1>
       <p class="lede" data-i="lede" data-testid="survey-lede"></p>
       <p class="privacy" data-i="privacy" data-testid="survey-privacy"></p>
+      <p id="cloudflare-fallback" class="form-error" role="status" aria-live="polite" hidden></p>
 
       <form id="survey-form" novalidate>
         <section class="part" data-testid="survey-part1">
@@ -207,5 +208,54 @@
       </footer>
     </main>
     <script type="module" src="./survey.js"></script>
+    <script>
+      (async function () {
+        if (location.hostname !== "otas0.github.io") return;
+
+        var target = "https://buusdo-survey-round2.mtsu.workers.dev/";
+        var health = "https://buusdocst-survey-r2.mtsu.workers.dev/health";
+        var note = document.getElementById("cloudflare-fallback");
+        var controller = new AbortController();
+        var timeout = setTimeout(function () { controller.abort(); }, 12000);
+
+        try {
+          var apiResponse = await fetch(health, { cache: "no-store", signal: controller.signal });
+          var apiStatus = await apiResponse.json();
+          if (!apiResponse.ok || !apiStatus.ok) throw new Error("submit_service_unavailable");
+
+          await new Promise(function (resolve, reject) {
+            var image = new Image();
+            var imageTimeout = setTimeout(function () {
+              reject(new Error("cloudflare_site_timeout"));
+            }, 12000);
+            image.onload = function () {
+              clearTimeout(imageTimeout);
+              resolve();
+            };
+            image.onerror = function () {
+              clearTimeout(imageTimeout);
+              reject(new Error("cloudflare_site_unavailable"));
+            };
+            image.src = target + "assets/favicon.svg?probe=" + Date.now();
+          });
+          clearTimeout(timeout);
+          location.replace(target);
+        } catch (error) {
+          clearTimeout(timeout);
+          var language = (navigator.language || "en").toLowerCase();
+          var message = language.startsWith("zh")
+            ? "当前网络无法连接 Cloudflare 问卷。请尝试 VPN，或通过 VPS 访问后再试。你也可以继续在此页面填写。"
+            : language.startsWith("pt")
+              ? "Não foi possível ligar ao inquérito na Cloudflare. Tente uma VPN ou aceda através de um VPS. Também pode continuar nesta página."
+              : "Cloudflare could not be reached. Try a VPN or access it through a VPS, or continue with this page.";
+          var link = document.createElement("a");
+          link.href = target;
+          link.textContent = language.startsWith("zh") ? "重试 Cloudflare 问卷" : language.startsWith("pt") ? "Tentar novamente" : "Try Cloudflare again";
+          note.textContent = message + " ";
+          note.append(link);
+          note.hidden = false;
+        }
+      })();
+    </script>
   </body>
 </html>

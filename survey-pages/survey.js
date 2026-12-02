@@ -17,24 +17,32 @@ const wordmark = document.querySelector("img[data-brand-wordmark]");
 let lang = "en";
 let sending = false;
 
-function readTheme() {
+function storageGet(key) {
   try {
-    const v = localStorage.getItem(THEME_KEY);
-    if (v === "light" || v === "dark") return v;
+    return localStorage.getItem(key);
   } catch {
-    /* ignore */
+    return null;
   }
+}
+
+function storageSet(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* Preferences are optional; the survey must still work without storage. */
+  }
+}
+
+function readTheme() {
+  const v = storageGet(THEME_KEY);
+  if (v === "light" || v === "dark") return v;
   return "dark";
 }
 
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
-  try {
-    localStorage.setItem(THEME_KEY, theme);
-  } catch {
-    /* ignore */
-  }
+  storageSet(THEME_KEY, theme);
   const dark = wordmark?.getAttribute("data-src-dark") || "./assets/buusdo-wordmark.svg";
   const light =
     wordmark?.getAttribute("data-src-light") || "./assets/buusdo-wordmark-on-light.svg";
@@ -154,7 +162,7 @@ function syncWarningBlocks() {
 function setLang(next) {
   if (!COPY[next]) return;
   lang = next;
-  localStorage.setItem(LANG_KEY, next);
+  storageSet(LANG_KEY, next);
   const previous = readForm();
   applyCopy();
   for (const [key, value] of Object.entries(previous)) {
@@ -250,14 +258,15 @@ form.addEventListener("submit", async (event) => {
     });
     const payload = await res.json().catch(() => ({}));
     if (!res.ok || !payload.ok) {
-      throw new Error(payload.error || "send_failed");
+      throw new Error(payload.error || `http_${res.status}`);
     }
     form.hidden = true;
     thanks.hidden = false;
     setIntroHidden(true);
     thanks.scrollIntoView({ behavior: "smooth", block: "start" });
-  } catch {
-    showError(COPY[lang].sendFail);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : "unknown_error";
+    showError(`${COPY[lang].sendFail} (${reason})`);
   } finally {
     sending = false;
     submitBtn.disabled = false;
@@ -295,7 +304,7 @@ for (const a of document.querySelectorAll(
   }
 }
 
-const stored = localStorage.getItem(LANG_KEY);
+const stored = storageGet(LANG_KEY);
 const nav = (navigator.language || "").toLowerCase();
 const initial =
   stored && COPY[stored] ? stored : nav.startsWith("zh") ? "zh" : nav.startsWith("pt") ? "pt-PT" : "en";
