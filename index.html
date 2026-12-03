@@ -74,40 +74,76 @@
   </head>
   <body>
     <main>
-      <h1>
-        Survey access check
-        <span lang="pt-PT">Verificação de acesso ao inquérito</span>
-      </h1>
+      <h1 id="title">Survey access check</h1>
       <p id="status" role="status" aria-live="polite" aria-busy="true">
         <span class="spin" aria-hidden="true"></span>
-        <span class="status-text"
-          >Checking the survey service…
-          <span lang="pt-PT">A verificar o serviço do inquérito…</span></span
-        >
+        <span class="status-text">Checking the survey service…</span>
       </p>
       <section id="fallback" hidden>
-        <p>
+        <p id="fallback-body">
           The survey service could not be reached. Please use a VPS or VPN, then
           reload this page.
         </p>
-        <p lang="pt-PT">
-          Não foi possível aceder ao serviço do inquérito. Utilize um VPS ou uma
-          VPN e volte a carregar esta página.
-        </p>
         <p>
-          <a href="https://buusdo-survey-round2.mtsu.workers.dev/"
-            >Open the survey /
-            <span lang="pt-PT">Abrir o inquérito</span></a
+          <a id="fallback-link" href="https://buusdo-survey-round2.mtsu.workers.dev/"
+            >Open the survey</a
           >
         </p>
       </section>
     </main>
     <script>
       (() => {
-        const survey = "https://buusdo-survey-round2.mtsu.workers.dev/";
-        const submit = "https://buusdocst-survey-r2.mtsu.workers.dev/health";
+        const COPY = {
+          en: {
+            title: "Survey access check",
+            checking: "Checking the survey service…",
+            unavailable:
+              "Cloudflare survey service is unavailable on this network.",
+            fallback:
+              "The survey service could not be reached. Please use a VPS or VPN, then reload this page.",
+            open: "Open the survey",
+            docTitle: "Survey access check · buusdo"
+          },
+          "pt-PT": {
+            title: "Verificação de acesso ao inquérito",
+            checking: "A verificar o serviço do inquérito…",
+            unavailable:
+              "O serviço Cloudflare do inquérito não está disponível nesta rede.",
+            fallback:
+              "Não foi possível aceder ao serviço do inquérito. Utilize um VPS ou uma VPN e volte a carregar esta página.",
+            open: "Abrir o inquérito",
+            docTitle: "Verificação de acesso ao inquérito · buusdo"
+          }
+        };
+
+        function pickLang() {
+          const list =
+            typeof navigator !== "undefined" && navigator.languages
+              ? navigator.languages
+              : [];
+          const tags = list.length
+            ? list
+            : [navigator.language || navigator.userLanguage || "en"];
+          for (const raw of tags) {
+            const tag = String(raw || "").toLowerCase();
+            if (tag === "pt" || tag.startsWith("pt-")) return "pt-PT";
+          }
+          return "en";
+        }
+
+        const lang = pickLang();
+        const t = COPY[lang];
+        document.documentElement.lang = lang === "pt-PT" ? "pt-PT" : "en";
+        document.title = t.docTitle;
+        document.getElementById("title").textContent = t.title;
         const status = document.getElementById("status");
         const statusText = status.querySelector(".status-text");
+        statusText.textContent = t.checking;
+        document.getElementById("fallback-body").textContent = t.fallback;
+        document.getElementById("fallback-link").textContent = t.open;
+
+        const survey = "https://buusdo-survey-round2.mtsu.workers.dev/";
+        const submit = "https://buusdocst-survey-r2.mtsu.workers.dev/health";
         const fallback = document.getElementById("fallback");
         const timeout = (ms) =>
           new Promise((_, reject) =>
@@ -123,7 +159,8 @@
             const imageReady = new Promise((resolve, reject) => {
               probe.onload = resolve;
               probe.onerror = reject;
-              probe.src = survey + "assets/buusdo-wordmark.svg?probe=" + Date.now();
+              probe.src =
+                survey + "assets/buusdo-wordmark.svg?probe=" + Date.now();
             });
             const healthReady = fetch(submit, {
               mode: "cors",
@@ -134,7 +171,8 @@
                 return response.json();
               })
               .then((data) => {
-                if (!data || data.ok !== true) throw new Error("bad health response");
+                if (!data || data.ok !== true)
+                  throw new Error("bad health response");
               });
             await Promise.race([
               Promise.all([imageReady, healthReady]),
@@ -143,8 +181,7 @@
             location.replace(survey);
           } catch (_) {
             stopSpin();
-            statusText.innerHTML =
-              'Cloudflare survey service is unavailable on this network. <span lang="pt-PT">O serviço Cloudflare do inquérito não está disponível nesta rede.</span>';
+            statusText.textContent = t.unavailable;
             fallback.hidden = false;
           }
         }
