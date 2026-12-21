@@ -36,6 +36,7 @@ Recorded via `npm run production:origin` → README + `shared/production-site.js
 
 | When (UTC) | Runner | Result | Notes |
 |------------|--------|--------|-------|
+| 2026-12-21 | github-actions/50857447571 | **OK** | `https://buusdocst.mtsu.workers.dev` — health+check · softDownloadWarn=0 · notarized=missing · smoke:privacy-china=2026-12-21T17:24Z · https://github.com/otas0/buusdo-Cybersecurity-Service-Tool/actions/runs/50857447571 |
 | 2026-12-21 | github-actions/50755253492 | **OK** | `https://buusdocst.mtsu.workers.dev` — health+check · softDownloadWarn=0 · notarized=missing · smoke:privacy-china=2026-12-21T07:54Z · https://github.com/otas0/buusdo-Cybersecurity-Service-Tool/actions/runs/50755253492 |
 | 2026-12-21 | github-actions/50709297410 | **OK** | `https://buusdocst.mtsu.workers.dev` — health+check · softDownloadWarn=0 · notarized=missing · smoke:privacy-china=2026-12-21T01:43Z · https://github.com/otas0/buusdo-Cybersecurity-Service-Tool/actions/runs/50709297410 |
 | 2026-12-20 | github-actions/50690749324 | **OK** | `https://buusdocst.mtsu.workers.dev` — health+check · softDownloadWarn=0 · notarized=missing · smoke:privacy-china=2026-12-20T22:48Z · https://github.com/otas0/buusdo-Cybersecurity-Service-Tool/actions/runs/50690749324 |
@@ -75,7 +76,6 @@ Recorded via `npm run production:origin` → README + `shared/production-site.js
 | 2026-12-09 | github-actions/48206794320 | **OK** | `https://buusdocst.mtsu.workers.dev` — health+check · softDownloadWarn=0 · notarized=missing · smoke:privacy-china=2026-12-09T01:40Z · https://github.com/otas0/buusdo-Cybersecurity-Service-Tool/actions/runs/48206794320 |
 | 2026-12-08 | github-actions/48100025519 | **OK** | `https://buusdocst.mtsu.workers.dev` — health+check · softDownloadWarn=0 · notarized=missing · smoke:privacy-china=2026-12-08T15:58Z · https://github.com/otas0/buusdo-Cybersecurity-Service-Tool/actions/runs/48100025519 |
 | 2026-12-08 | github-actions/47988783049 | **OK** | `https://buusdocst.mtsu.workers.dev` — health+check · softDownloadWarn=0 · notarized=missing · smoke:privacy-china=2026-12-08T04:44Z · https://github.com/otas0/buusdo-Cybersecurity-Service-Tool/actions/runs/47988783049 |
-| 2026-12-07 | github-actions/47859835490 | **OK** | `https://buusdocst.mtsu.workers.dev` — health+check · softDownloadWarn=0 · notarized=missing · smoke:privacy-china=2026-12-07T15:54Z · https://github.com/otas0/buusdo-Cybersecurity-Service-Tool/actions/runs/47859835490 |
 
 
 ## C. Monitoring
